@@ -14,41 +14,59 @@ WARREN: Was it good?
 
 ELDRIN: [deadpan] I'll let you know.
 
-ALLISON: [chuckles] That's River Ranch's eleventh best server. And he's already requested Sunday off, to watch what's likely his last game of the season.
+ALLISON: [chuckles] That's River Ranch's eleventh best server. And he's already requested Sunday off, to watch what's likely his last game.
 
 ELDRIN: [deadpan] How will we tell?
 
-ALLISON: [amused] It is his first playoffs, to be fair. Christian McCaffrey did all the carrying.
+ALLISON: [amused] His team's the same. Christian McCaffrey does the carrying.
 
 WARREN: Oh good, so somebody can!
 
-ELDRIN: [low, grave] Careful. McCaffrey's a 49er, and the substation wants Dansky beaten. I've heard it humming.
+ALLISON: Him and Blake Corum. Dansky scored a hundred and one last week, and more than half was those two.
+
+ELDRIN: [low, grave] McCaffrey's a 49er. The substation wants him stopped. I've heard it humming.
 
 ALLISON: [interrupting] They all hum, Eldrin.
 
 ELDRIN: Not by name.
 
-ALLISON: Well, Dansky scored a hundred and one last week, and the team's just... fine.
+WARREN: [curious] What did his quarterback get?
 
-WARREN: Fine's good! Is Bobby fine?
+ALLISON: [flatly] Nothing. Trevor Lawrence was listed out, and Dansky started him anyway.
 
-ALLISON: Bobby's also fine. That's the whole matchup. [amused] And he's the brother of a server. Seventh best.
+ELDRIN: [darkly] That's my soup all over again.
+
+WARREN: That's easy to fix!
+
+ALLISON: It is. And CeeDee Lamb scored four on a projection of twenty, so he should bounce back. But fix both, and he's still short of what Bobby just scored.
+
+WARREN: [impressed] Ooh. Is Bobby that good?
+
+ALLISON: [fairly] He's the brother of our seventh best server.
 
 ELDRIN: [wistfully] Seventh. I'd have had the soup by November.
 
-ALLISON: So Bobby gets the top pick, anyone in football, and comes back with elderly Lions and Cardinals.
+ALLISON: [amused] He had the highest pick, and came back with elderly Lions and Cardinals.
 
 ELDRIN: Handed the keys to the wine cellar, and he comes up with a mop.
 
-ALLISON: Second highest score this week, though.
+ALLISON: One of those Lions is Jahmyr Gibbs. He and Caleb Williams were nearly half the points, but Bobby had six players in double figures. Dansky had three.
 
 ELDRIN: [grudgingly] It's a very good mop.
 
-WARREN: And he's won it before!
+WARREN: [hopefully] Can Dansky catch him?
 
-ALLISON: He says he has. Nobody saw it.
+ALLISON: It's awkward. Caleb Williams throws to Luther Burden, who's Dansky's. A touchdown there pays them both.
 
-WARREN: [cheerfully] Well, I believe him! Now, Alvarez!
+ELDRIN: [dryly] Hard to overtake a man when you're sharing the cab.
+
+ALLISON: And Dansky's players are done by Sunday night. Bobby still has two Lions on Monday.
+
+WARREN: [gasps] He took the wrong day off!
+
+ELDRIN: [deadpan] He'll be holding a tray when it ends.
+
+WARREN: [cheerfully] Anyway! Alvarez!
 
 ALLISON: [brisk] Brad Alvarez. Average attorney.
 
@@ -60,9 +78,13 @@ ALLISON: [ice cold, after a long pause] No.
 
 [TALK]
 
-ELDRIN: [clears throat] Well, he's built the whole thing around Derrick Henry, whose rookie card is a cave painting. Behind him it's backup running backs, as far as the eye can see.
+ELDRIN: [clears throat] He's built the whole thing around Derrick Henry, whose rookie card is a cave painting. Forty yards last week. One for each birthday.
 
-ALLISON: [sighs] And in his first playoff game, poor thing.
+ALLISON: [amused] The touchdown saved him. Behind him it's backups, as far as the eye can see.
+
+ELDRIN: [fairly] The receivers are the real team. Smith-Njigba and Higgins were forty points between them.
+
+ALLISON: They're excellent, honestly. [sighs] And in his first playoff game, poor thing.
 
 WARREN: [worried] Oh no. Why, who's he got?
 
@@ -80,17 +102,39 @@ MODEL 7: I let him think so.
 
 [TALK]
 
-ALLISON: [briskly] Right, predictions, before it speaks again. Dansky or Bobby?
+ALLISON: [briskly] Right, football, before it speaks again. Alvarez's quarterback, Fernando Mendoza, throws to Brock Bowers.
+
+WARREN: [confused] But Bowers is Turbo's!
+
+ALLISON: Exactly. When Bowers is active, about a quarter of the Raiders' targets go to him. Last week it was ten of Mendoza's twenty-four passes. So the better Alvarez's quarterback plays, the more Turbo scores.
+
+ELDRIN: [reluctantly] It's genius positioning by Turbo. [pained] I'd been putting off saying that. [dryly] Alvarez buys the dinner, and Turbo eats it.
+
+WARREN: Is Turbo safe?
+
+ALLISON: [seriously] Not quite. Alvarez has the Steelers defense, at home to Turbo's quarterback, Bryce Young. That's the real danger.
+
+WARREN: But Bryce Young was amazing last week!
+
+ALLISON: So was Mendoza. They both nearly doubled their projections. I wouldn't expect it twice.
+
+ELDRIN: [thoughtful] But look who was quiet. Charbonnet and McConkey gave Turbo twelve points, projected for over thirty.
+
+WARREN: [slowly] So Turbo's quarterback can get worse, and Turbo's still fine?
+
+ALLISON: [startled] That's... exactly right, Warren.
+
+ELDRIN: [uneasy] Somebody write down the time.
+
+ALLISON: [briskly] Predictions. Dansky or Bobby?
 
 WARREN: Dansky! It's all downhill from here!
 
-ALLISON: [chuckles] Yes, Warren, it is. Bobby.
+ALLISON: [chuckles] Yes, Warren, it is. Bobby. More scorers, and the last word on Monday.
 
-ELDRIN: Bobby. The substation's quite sure, and Dansky might finally have a minute for my soup.
+ELDRIN: Bobby. The substation concurs, and I might finally get my soup.
 
-WARREN: [warmly] Aw, good for Bobby! This time, somebody take a picture!
-
-ALLISON: And the other one's Turbo, almost certainly.
+ALLISON: Turbo beat Alvarez's score by sixteen with two men half asleep. So, Turbo, almost certainly.
 
 WARREN: [hopefully] Almost?
 

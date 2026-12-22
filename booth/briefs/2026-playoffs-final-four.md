@@ -11,6 +11,8 @@
 - The middle has to sound smooth: three people talking, not taking turns reading cards.
 - LOCKED, word for word, because the owner loves them: the Turbo praise (from "Turbo. Purely as
   analysis." through Model 7's "I let him think so."), and everything from the Alvarez at Law ad on.
+- Real fantasy football analysis: read the teams, and preview the games. A touch less lore. The whole
+  show, cold open included, stays under six minutes.
 - Get into the matchups. Get into the prediction. Spoiler: Turbo is likely to win.
 - Name no managers or fantasy teams but the four who remain. One exception, a quick stray in
   passing at Connor: last year's champion, total douche, missed the playoffs entirely.
@@ -87,3 +89,34 @@ No shirt, no gibbs, problem starters:
 - TE Trey McBride (Cardinals) 13.1. FLEX K. Mumpfield 16.9.
 - D/ST Broncos 5.0. K S. Shrader 2.0, no field goal attempts.
 - The Lions won 27-24. The Cardinals lost 35-14 to the Jets.
+
+## The matchups this week (NFL week 16, from published schedules, looked up Dec 22)
+
+Kickoffs: Packers at Bears, Bills at Broncos and Rams at Seahawks on Friday, Christmas Day. Panthers at
+Steelers, Cardinals at Saints, Browns at Ravens, Titans at Raiders and 49ers at Chiefs on Sunday. Giants at
+Lions on Monday night. Texans at Eagles Thursday. Bengals at Colts Saturday.
+
+Dansky against Bobby:
+- Dansky got 53.6 of his 101.3 from McCaffrey (30.2) and Corum (23.4). More than half, from two men.
+- He got a zero at quarterback. Even an ordinary quarterback, say 18 points, only gets him to about 119.
+- CeeDee Lamb was projected 20.54 and scored 4.1. That is the obvious place he gets better.
+- Bobby got 65.7 of his 144.3 from Caleb Williams (33.5) and Gibbs (32.2).
+- Caleb Williams throws to Luther Burden, who is on Dansky's team. A touchdown there pays both of them.
+- Bobby's Broncos defense plays Dansky's tight end, Kincaid.
+- McBride and Olave, both Bobby's, are on opposite sides of the same game, Cardinals at Saints.
+- Everybody on Dansky's team is finished before Monday. Bobby still has Gibbs and Jameson Williams, at home
+  to the Giants, on Monday night. So Dansky took Sunday off, and it may not be over until Monday.
+
+Alvarez against Turbo:
+- Last week: Turbo 144.5, Alvarez 128.2. About sixteen apart.
+- Alvarez's quarterback, Mendoza, throws to Turbo's tight end, Bowers. Raiders, at home to the Titans. Every
+  time that works for Alvarez, it works for Turbo.
+- Bowers' target share: when he is active he gets about a quarter of the Raiders' targets on the season
+  (PlayerProfiler 25 percent, Fantasy Points 24.4), ten or more targets in half his games. Last week, 10 of
+  Mendoza's 24 passes, about 42 percent. The owner: this is genius positioning on Turbo's part.
+- Alvarez's Steelers defense plays Turbo's quarterback, Bryce Young, in Pittsburgh. The real danger to Turbo.
+- Both quarterbacks nearly doubled their projections: Young 33.5 on 17.6, Mendoza 30.0 on 14.8. Expect both
+  to come back to earth.
+- Turbo scored 144.5 with only 12 combined from Charbonnet and McConkey, who were projected for 32.7.
+- Derrick Henry had 40 yards and needed the touchdown. He gets the Browns at home.
+- Nabers (Turbo) and LaPorta (Alvarez) are both in the Monday night game.

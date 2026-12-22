@@ -42,6 +42,7 @@ const LEAD_SECONDS = 3.0; // bells alone before Model 7 speaks
 const M7_GAP_SECONDS = 2.6; // between Model 7's lines, filled with bells
 const TAIL_SECONDS = 2.0; // bells alone after the last line, before the scream
 const MAX_PAUSE_SECONDS = 0.5; // the longest silence a take may keep inside it
+const TALK_TEMPO = 1.06; // and a little quicker than the model likes to go
 const TALK_PAUSE_SECONDS = 0.22; // the same, inside a [TALK]
 const SPEECH_GAP_SECONDS = 0.25; // a breath between speakers; the takes carry some silence of their own
 
@@ -231,12 +232,14 @@ async function renderTalk(lines) {
 }
 
 process.stdout.write("rendering");
+// The talks are the slow part and do not depend on each other.
+for (const p of plan) if (p.kind === "talk") p.pending = renderTalk(p.lines);
 for (const p of plan) {
   if (p.kind === "speech") {
     p.file = await render(p);
     process.stdout.write(".");
   } else if (p.kind === "talk") {
-    p.file = await renderTalk(p.lines);
+    p.file = await p.pending;
     if (!p.file) for (const l of p.lines) l.file = await render(l);
     process.stdout.write(".");
   } else if (p.kind === "bells") {
@@ -312,7 +315,7 @@ plan.forEach((p, n) => {
   if (!p.file || p.kind === "bells") return;
   let af = `silenceremove=stop_periods=-1:stop_duration=${MAX_PAUSE_SECONDS}:stop_threshold=-38dB`;
   // The model leaves the same polite gap between every speaker. People do not.
-  if (p.kind === "talk") af = `silenceremove=stop_periods=-1:stop_duration=${TALK_PAUSE_SECONDS}:stop_threshold=-38dB`;
+  if (p.kind === "talk") af = `silenceremove=stop_periods=-1:stop_duration=${TALK_PAUSE_SECONDS}:stop_threshold=-38dB,atempo=${TALK_TEMPO}`;
   if (p.kind === "speech" && p.text.startsWith("[") && p.text.split("]")[0].includes("pause")) return;
   if (p.label === "STING") return;
   if (p.label === "SCREAM") af = "silenceremove=start_periods=1:start_threshold=-40dB,areverse,silenceremove=start_periods=1:start_threshold=-22dB,areverse";
