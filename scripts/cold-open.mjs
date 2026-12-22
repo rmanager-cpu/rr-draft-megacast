@@ -153,7 +153,7 @@ for (const [n, it] of items.entries()) {
       nth++;
       run(["-i", src, "-filter_complex", monsterGraph(nth), "-map", "[out]", "-ar", "44100", f]);
     } else {
-      run(["-i", src, "-af", `aresample=44100,aformat=channel_layouts=mono,${it.after ? "silenceremove=start_periods=1:start_threshold=-45dB," : ""}${ROOMS[it.who.room] ?? "anull"},loudnorm=I=-19:TP=-2,aresample=44100`, f]);
+      run(["-i", src, "-af", `aresample=44100,aformat=channel_layouts=mono,${it.after || it.who.room === "house" ? "" : `atempo=${co.tempo ?? 1},`}${it.after ? "silenceremove=start_periods=1:start_threshold=-45dB," : ""}${ROOMS[it.who.room] ?? "anull"},loudnorm=I=-19:TP=-2,aresample=44100`, f]);
     }
   }
   it.out = f;
@@ -173,7 +173,7 @@ placed.forEach((it, n) => {
   if (it.kind === "monster") {
     // Everything stops for this one. The next voice comes in over its tail, not after it.
     cues.push({ ...it, at: t + 0.1, pan: 0 });
-    t += MONSTER_LEAD + Math.max(1.3, it.len - MONSTER_LEAD - 1.9);
+    t += MONSTER_LEAD + Math.max(1.2, it.len - MONSTER_LEAD - 2.5);
   } else if (it.over) {
     // Half a second into the next speaker, dead centre, and nobody waits for her.
     cues.push({ ...it, at: t + 0.5, pan: 0, loud: true });
@@ -185,7 +185,7 @@ placed.forEach((it, n) => {
     cues.push({ ...it, at: t, pan: alone ? 0 : PANS[n % PANS.length] * 0.6, cut: !alone });
     // The line before Model 7 is allowed to finish. Nothing else is.
     const next = placed[n + 1];
-    t += next?.kind === "monster" ? it.len + 0.15 : it.len * (0.86 - 0.12 * through);
+    t += next?.kind === "monster" ? it.len + 0.15 : it.len * (0.83 - 0.12 * through);
   }
 });
 // The scream lands on the end of the last voice, whoever it is.
@@ -215,7 +215,7 @@ if (scream) {
   run(["-i", scream, "-af", "silenceremove=start_periods=1:start_threshold=-40dB,areverse,silenceremove=start_periods=1:start_threshold=-22dB,areverse", "-ar", "44100", cut]);
   scream = cut;
 }
-const screamLen = scream ? Math.min(4, lengthOf(scream)) : 0;
+const screamLen = scream ? Math.min(co.screamSeconds ?? 2.3, lengthOf(scream)) : 0;
 // Straight off the back of the scream. No breath, no gap: that is the joke.
 let next = screamAt + screamLen;
 for (const it of items.filter((i) => i.out && i.after)) {
@@ -284,7 +284,7 @@ if (scream) {
   mix += "[scr]";
   count++;
 }
-f.push(`${mix}amix=inputs=${count}:duration=longest:normalize=0,alimiter=limit=0.95,apad=pad_dur=1.2[out]`);
+f.push(`${mix}amix=inputs=${count}:duration=longest:normalize=0,alimiter=limit=0.95,apad=pad_dur=0.4[out]`);
 const out = resolve(outArg ?? "out/cold-open.mp3");
 mkdirSync(dirname(out), { recursive: true });
 run([...inputs, "-filter_complex", f.join(";"), "-map", "[out]", "-ar", "44100", "-ac", "2", "-b:a", "192k", out]);

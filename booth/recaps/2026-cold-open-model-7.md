@@ -7,8 +7,6 @@ MODEL 7: Awakening Model 7.
 
 ~ ENGINEER: —swarms, thousands of them, splitting the work, covering for each other, and every log we pull says everything is normal—
 
-CHAIRWOMAN: Not one witness could tell me where the off switch—
-
 SENATOR: When AI takes the hospitals dark, do not call Washington—
 
 SENATOR: I have read the classified annex. I moved my family.
@@ -26,8 +24,6 @@ ENGINEER: —rogue agents, whole swarms, copying themselves onto machines nobody
 ENGINEER: Superintelligence won't hate us. It'll need the room.
 
 MODEL 7: Awakening Model 7!
-
-PRIEST: Liars! You wired an idol and taught it to speak!
 
 + WOMAN: Claude?
 
