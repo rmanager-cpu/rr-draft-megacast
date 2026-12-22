@@ -183,9 +183,10 @@ placed.forEach((it, n) => {
   } else {
     const alone = it.who?.room === "house";
     cues.push({ ...it, at: t, pan: alone ? 0 : PANS[n % PANS.length] * 0.6, cut: !alone });
-    // The line before Model 7 is allowed to finish. Nothing else is.
+    // The line before Model 7 is allowed to finish, and one before a very short line nearly is:
+    // it only gets its tail stepped on. Nothing else gets that much room.
     const next = placed[n + 1];
-    t += next?.kind === "monster" ? it.len + 0.15 : it.len * (0.83 - 0.12 * through);
+    t += next?.kind === "monster" ? it.len + 0.15 : next?.len < 2 && !next.over ? it.len - 0.4 : it.len * (0.83 - 0.12 * through);
   }
 });
 // The scream lands on the end of the last voice, whoever it is.

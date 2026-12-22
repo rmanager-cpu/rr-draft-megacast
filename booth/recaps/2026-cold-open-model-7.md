@@ -11,6 +11,8 @@ SENATOR: When AI takes the hospitals dark, do not call Washington—
 
 SENATOR: I have read the classified annex. I moved my family.
 
+CHAIRWOMAN: They call it Model 7.
+
 MODEL 7: Awakening Model 7.
 
 ENGINEER: We might not catch the model deploying itself.

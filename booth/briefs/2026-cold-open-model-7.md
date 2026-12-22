@@ -19,7 +19,7 @@ A line beginning with ~ is a background layer that runs underneath the others.
 Church bells from first to last. Fear layered underneath.
 
 1. Awakening Model 7, before anybody speaks.
-2. The senators on AI doom. Awakening Model 7.
+2. The senators on AI doom, the last of them saying only "They call it Model 7." Awakening Model 7.
 3. The researcher who quit. Awakening Model 7.
 4. A priest, fire and brimstone, punishment, a mob and flames behind him. The woman cries out over
    the top of him, more frantic each time. Awakening Model 7.
