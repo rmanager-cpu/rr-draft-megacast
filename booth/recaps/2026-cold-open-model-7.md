@@ -35,7 +35,7 @@ PRIEST: Burn, sinners! Your tongues will blister! Your gold will run like tallow
 
 + WOMAN: Claude! Claude!
 
-PRIEST: Hammers! Torches! Break the doors! Drag that dragon out!
+PRIEST: Judgment is here! Your knees will crack! Beg! Scream! Hell has heard enough!
 
 MODEL 7: AWAKENING MODEL 7!!!
 

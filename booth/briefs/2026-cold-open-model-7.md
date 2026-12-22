@@ -33,7 +33,8 @@ Church bells from first to last. Fear layered underneath.
 - ENGINEER: invented. An AI safety researcher who quit. Rogue agents, sandboxes, swarms,
   superintelligence. General warnings. He does not know about Model 7.
 - SENATOR and CHAIRWOMAN: invented Senate Democrats. General warnings about the danger.
-- PRIEST: invented. Apocalyptic. Blames the sinners. Names nobody.
+- PRIEST: invented. Apocalyptic. Blames the sinners. Names nobody. The dragon is in his first line
+  only; after that it is sinners and punishment.
 - WOMAN: invented. The only one who knows it is awake. "Claude" is the only word she ever says,
   each time more frantic than the last.
 - MODEL 7: "Awakening Model 7." four times, worse each time. Then the scream.
