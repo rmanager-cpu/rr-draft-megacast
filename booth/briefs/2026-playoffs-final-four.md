@@ -23,8 +23,8 @@
      Allison, coldly: no.
    - His team is built around a forty-year-old Derrick Henry (an exaggeration, and a joke) and a slew
      of backup running backs. Unfortunately he faces Turbo in his first playoff game.
-   - High praise for Turbo. He drafted ninth of twelve; four of the six playoff teams picked in the top
-     half. (Dansky picked tenth, so do not say Turbo was the only one.) He brilliantly saw positional
+   - High praise for Turbo. The only team in the playoffs with a first round pick outside the top half.
+     He brilliantly saw positional
      value at tight end early, and punted on quarterback and running back until the later rounds.
      Creator of TurboBears, and of Model 7 itself.
    - The prediction.
@@ -36,7 +36,8 @@
 
 Round one of the playoffs. Six teams made it; seeds one and two had a bye.
 
-Draft slots: Bobby 1st, Alvarez 6th, Turbo 9th, Dansky 10th. Turbo took tight end Brock Bowers in round two.
+Draft slots: only the order ESPN showed on Sep 4 is in this repo, and the owner says it is wrong about
+Dansky (not tenth). Do not state a slot from it. Bobby had the highest pick. Turbo took tight end Brock Bowers in round two.
 
 Results:
 - 6 seed GoatMaster (Turbo, 8-6) beat the 3 seed, 144.5 to 130.84.

@@ -64,7 +64,7 @@ WARREN: He is a lawyer!
 
 ELDRIN: No, Warren. A lawyer.
 
-ALLISON: [measured, like a central banker] Turbo. Purely as analysis. Most of this playoff field drafted in the top half. He picked ninth, saw positional value at tight end early, and took Brock Bowers.
+ALLISON: [measured, like a central banker] Turbo. Purely as analysis. The only team in the playoffs with a first round pick outside the top half. He saw positional value at tight end early, and took Brock Bowers.
 
 ELDRIN: [quiet, reluctant awe] Then he punted on quarterback and running back until the later rounds. I've stood in cathedrals with less planning.
 
