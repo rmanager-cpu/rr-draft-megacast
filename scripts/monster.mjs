@@ -34,7 +34,7 @@ export async function audibleTake(renderOne, ffmpeg = "ffmpeg", tries = 4) {
 }
 
 /** An ffmpeg filter graph from [in] to [out]. Lead is the seconds of reversed echo before the words. */
-export function monsterGraph(level = 1, input = "0:a", output = "out") {
+export function monsterGraph(level = 1, { input = "0:a", output = "out", tempo = null, clear = 0.9 } = {}) {
   const L = Math.max(1, Math.min(4, level));
   const pitch = [0.88, 0.82, 0.77, 0.7][L - 1]; // the body
   const under = [0.3, 0.45, 0.6, 0.8][L - 1]; // the octave below
@@ -44,13 +44,13 @@ export function monsterGraph(level = 1, input = "0:a", output = "out") {
   const drive = [1.3, 1.8, 2.6, 3.4][L - 1];
   const lead = MONSTER_LEAD;
   const p = (r, tempo = 1) => `rubberband=pitch=${r}:tempo=${tempo}:formant=shifted`;
-  const slow = [1.18, 1.15, 1.12, 1.08][L - 1];
+  const slow = tempo ?? [1.18, 1.15, 1.12, 1.08][L - 1];
   return [
     // Level the take first. ElevenLabs returns some takes of this voice nearly silent,
     // and without this one of the three awakenings simply was not there.
     `[${input}]silenceremove=start_periods=1:start_threshold=-60dB,loudnorm=I=-18:TP=-2:LRA=7,aresample=${SR},aformat=sample_fmts=fltp:channel_layouts=mono,${p(1, slow)},apad=pad_dur=1.8,asplit=6[a][b][c][d][e][g]`,
     // One layer stays clear enough to understand. A threat you cannot make out is just noise.
-    `[g]${p(pitch * 1.02)},highpass=f=500,lowpass=f=6500,acompressor=threshold=0.08:ratio=5:makeup=2,volume=0.9[clear]`,
+    `[g]${p(pitch * 1.02)},highpass=f=500,lowpass=f=6500,acompressor=threshold=0.08:ratio=5:makeup=2,volume=${clear}[clear]`,
     `[a]${p(pitch)},volume=${drive},asoftclip=type=tanh,volume=0.8[body]`,
     `[b]${p(pitch / 2)},lowpass=f=420,volume=${under * 2.2}[under]`,
     `[c]${p(pitch * 1.06)},vibrato=f=5.5:d=0.25,adelay=38,volume=${wrong}[wrong]`,

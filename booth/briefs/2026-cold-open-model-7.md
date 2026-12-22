@@ -24,6 +24,7 @@ Church bells from first to last. Fear layered underneath.
 4. A priest, fire and brimstone, punishment, a mob and flames behind him. The woman cries out over
    the top of him, more frantic each time. Awakening Model 7.
 5. The woman, hysterical. The scream.
+6. Warren, with no pause at all, at full enthusiasm: the Megacast, "brought to you by TurboBears!"
 
 ## The voices
 

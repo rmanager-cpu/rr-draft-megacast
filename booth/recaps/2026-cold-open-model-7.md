@@ -15,6 +15,8 @@ SENATOR: I have read the classified annex. I moved my family.
 
 MODEL 7: Awakening Model 7.
 
+ENGINEER: We might not catch the model deploying itself.
+
 ~ SENATOR: —the water, the power, the ports, the payroll, every one of them answering to something we did not elect—
 
 ENGINEER: A sandbox is just walls it hasn't tried yet—
@@ -40,3 +42,7 @@ PRIEST: Hammers! Torches! Break the doors! Drag that dragon out!
 MODEL 7: AWAKENING MODEL 7!!!
 
 WOMAN: CLAUDE!!!
+
+[SCREAM]
+
+WARREN: Hey gang! WELCOME BACK to the MEGACAST! Brought to you by TurboBears!

@@ -13,6 +13,8 @@
 // A line that starts with + is the opposite: full volume, straight over the top of whoever
 // speaks next.
 //
+// [SCREAM] marks where it lands. Anything after it is spoken straight off the back of it.
+//
 // A real recording goes in as a line of its own, and plays in that spot:
 //
 //   [CLIP data/clips/audio/hearing.mp3]
@@ -47,6 +49,7 @@ const loose = (s) => String(s).toUpperCase().replace(/[^A-Z0-9]/g, "");
 const cast = new Map((co.cast ?? []).map((c) => [loose(c.name), c]));
 
 const items = [];
+let after = false; // true once [SCREAM] has gone by: whoever is left speaks into the silence
 for (const raw of readFileSync(scriptPath, "utf8").split(/\r?\n/)) {
   const under = raw.trim().startsWith("~");
   const over = raw.trim().startsWith("+");
@@ -56,10 +59,14 @@ for (const raw of readFileSync(scriptPath, "utf8").split(/\r?\n/)) {
     items.push({ kind: "clip", file: clip[1], from: Number(clip[2] ?? 0), take: clip[3] ? Number(clip[3]) : null, under, over });
     continue;
   }
+  if (/^\[SCREAM\]$/i.test(line)) {
+    after = true;
+    continue;
+  }
   const said = line.match(/^([A-Za-z][A-Za-z0-9 ]{0,20}?)\s*:\s*(.+)$/);
   if (said && cast.has(loose(said[1]))) {
     const who = cast.get(loose(said[1]));
-    items.push({ kind: who.monster ? "monster" : "voice", who, text: said[2], under, over });
+    items.push({ kind: who.monster ? "monster" : "voice", who, text: said[2], under, over, after });
   }
 }
 if (!items.length) {
@@ -146,7 +153,7 @@ for (const [n, it] of items.entries()) {
       nth++;
       run(["-i", src, "-filter_complex", monsterGraph(nth), "-map", "[out]", "-ar", "44100", f]);
     } else {
-      run(["-i", src, "-af", `aresample=44100,aformat=channel_layouts=mono,${ROOMS[it.who.room] ?? "anull"},loudnorm=I=-19:TP=-2,aresample=44100`, f]);
+      run(["-i", src, "-af", `aresample=44100,aformat=channel_layouts=mono,${it.after ? "silenceremove=start_periods=1:start_threshold=-45dB," : ""}${ROOMS[it.who.room] ?? "anull"},loudnorm=I=-19:TP=-2,aresample=44100`, f]);
     }
   }
   it.out = f;
@@ -157,7 +164,7 @@ console.log("");
 
 // ------------------------------------------------------------------ the timing
 // Fragments crowd each other more as it goes: every voice steps on the end of the last.
-const placed = items.filter((i) => i.out);
+const placed = items.filter((i) => i.out && !i.after);
 let t = co.leadSeconds ?? 3.5;
 const cues = [];
 const PANS = [-0.7, 0.55, -0.3, 0.75, -0.55, 0.25];
@@ -202,7 +209,19 @@ if (!existsSync(scream)) {
     }
   }
 }
+if (scream) {
+  // Cut the scream off while it is still going: no tail, so nothing softens what comes next.
+  const cut = join(work, "scream.wav");
+  run(["-i", scream, "-af", "silenceremove=start_periods=1:start_threshold=-40dB,areverse,silenceremove=start_periods=1:start_threshold=-22dB,areverse", "-ar", "44100", cut]);
+  scream = cut;
+}
 const screamLen = scream ? Math.min(4, lengthOf(scream)) : 0;
+// Straight off the back of the scream. No breath, no gap: that is the joke.
+let next = screamAt + screamLen;
+for (const it of items.filter((i) => i.out && i.after)) {
+  cues.push({ ...it, at: next, pan: 0, loud: true, after: true });
+  next += it.len + 0.3;
+}
 
 // --------------------------------------------------------------------- the mix
 const bed = join(work, "bells.wav");
@@ -214,7 +233,7 @@ const f = [
 ];
 cues.forEach((c, n) => {
   inputs.push("-i", c.out);
-  const room = Math.max(0.1, screamAt - c.at);
+  const room = c.after ? c.len : Math.max(0.1, screamAt - c.at);
   const gain = c.kind === "monster" ? 1.7 : c.under ? 0.38 : c.loud ? 1.25 : 0.95;
   const far = c.under ? "lowpass=f=2400,aecho=0.8:0.6:90|210:0.35|0.25," : "";
   // Hard in, hard out: a fragment is a piece of tape, not a performance.

@@ -21,6 +21,8 @@
 //   [SCREAM]     plays data/audio/cache/scream.mp3
 //   [HARD CUT]   a note to the reader; renders as nothing
 //
+// A speech can start with a direction: "WARREN: [excited] Good evening!"
+//
 // --dry prints the plan and calls nothing, which is worth doing before spending
 // ElevenLabs characters on a segment this long.
 
@@ -92,6 +94,7 @@ for (const raw of readFileSync(scriptPath, "utf8").split(/\r?\n/)) {
   // wrapped in the file without becoming two speeches.
   if (started && current) current.text += " " + line;
 }
+const undirected = (t) => (t.startsWith("[") ? t.slice(t.indexOf("]") + 1).trim() : t);
 const spoken = items.filter((i) => i.type === "line" && i.text);
 if (!spoken.length) {
   console.error("no speeches found. Lines must start with one of: " + cast.map((c) => c.name).join(", "));
@@ -155,6 +158,7 @@ const voice = createVoice({
   voices,
   onWarn: (w) => console.error("voice:", w),
 });
+const directedVoice = createVoice({ apiKey: env.ELEVENLABS_API_KEY, voices, modelId: "eleven_v3", onWarn: (w) => console.error("voice:", w) });
 if (!voice.available) {
   console.error("no voice is configured. Put ELEVENLABS_API_KEY (with voice ids in data/show.config.json) or OPENAI_API_KEY in .env");
   process.exit(1);
@@ -176,7 +180,9 @@ async function render(line) {
 }
 
 async function renderOnce(line) {
-  const r = await voice.render(line.text, { voice: line.voice, timeoutMs: 30000 });
+  // "WARREN: [excited] Good evening!" is a direction, and only eleven_v3 takes one.
+  const by = line.text.startsWith("[") && env.ELEVENLABS_API_KEY ? directedVoice : voice;
+  const r = await by.render(by === voice ? undirected(line.text) : line.text, { voice: line.voice, timeoutMs: 30000 });
   if (!r) {
     console.error(`\ncould not render a line for ${line.speaker}, skipping it`);
     return null;
@@ -241,17 +247,18 @@ function concatTo(target, clips) {
 }
 
 // Model 7 does not sound like a person. In the booth it is barely wrong; over the
-// bells it gets worse with every line. See monster.mjs.
+// bells it gets worse with every line. See monster.mjs. Slower and clearer than in the
+// cold open, because here it says things people need to hear, like names.
 function awaken(line, level, n) {
   if (!line.file || !isMonster(line)) return;
   const f = join(work, `monster${n}.wav`);
-  if (run(["-i", line.file, "-filter_complex", monsterGraph(level), "-map", "[out]", "-ar", "44100", f]).status === 0) line.file = f;
+  if (run(["-i", line.file, "-filter_complex", monsterGraph(level, { tempo: 0.92, clear: 1.8 }), "-map", "[out]", "-ar", "44100", f]).status === 0) line.file = f;
   else console.error("could not treat a Model 7 line; it plays as it is");
 }
 let treated = 0;
 for (const p of plan) {
   if (p.kind === "speech") awaken(p, 1, treated++);
-  else if (p.kind === "bells") p.lines.forEach((l, n) => awaken(l, n + 1, treated++));
+  else if (p.kind === "bells") p.lines.forEach((l, n) => awaken(l, Math.min(2, n + 1), treated++));
 }
 
 function durationOf(file) {
@@ -316,7 +323,7 @@ if (concatTo(out, clips).status !== 0) {
 rmSync(work, { recursive: true, force: true });
 
 const txt = out.replace(/\.mp3$/i, "") + ".txt";
-writeFileSync(txt, spoken.map((l) => l.speaker.toUpperCase() + ": " + l.text).join("\n\n") + "\n");
+writeFileSync(txt, spoken.map((l) => l.speaker.toUpperCase() + ": " + undirected(l.text)).join("\n\n") + "\n");
 const dur = durationOf(out);
 console.log(`wrote ${out}${dur ? `, ${Math.floor(dur / 60)}m ${Math.round(dur % 60)}s` : ""}`);
 console.log(`script ${txt}`);

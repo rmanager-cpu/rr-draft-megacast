@@ -4,7 +4,7 @@ Written by the booth's writer from booth/briefs/2026-playoffs-final-four.md. Rea
 
 [STING]
 
-WARREN: Good evening. Round one of the playoffs is final. Six teams went in. Four are left. Team Dansky. Rojek's Daddy. No shirt, no gibbs, problem. And GoatMaster, which belongs to Turbo, the man running this show.
+WARREN: Round one of the playoffs is final. Six teams went in. Four are left. Team Dansky. Rojek's Daddy. No shirt, no gibbs, problem. And GoatMaster, which belongs to Turbo, the man running this show.
 
 ALLISON: Turbo first, because he earned it. Six seed. Eight and six. Beat the three seed, one forty-four point five to one thirty point eight four. That is a win by thirteen point six six.
 
