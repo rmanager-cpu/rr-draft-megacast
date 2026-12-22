@@ -3,6 +3,8 @@
 //   npm run write -- booth/briefs/2026-playoffs-final-four.md
 //   npm run write -- booth/briefs/2026-playoffs-final-four.md --seconds 240
 //   npm run write -- booth/briefs/x.md out.md
+//   npm run write -- booth/briefs/x.md --prompt p.txt    the prompt, to a file; calls nothing
+//   npm run write -- booth/briefs/x.md --take reply.txt  file a reply to that prompt as the script
 //
 // A brief is a plain file: the owner's guidelines for the segment, then the
 // facts it may use. The writer gets that, the bible, the lore and the cast's
@@ -27,7 +29,7 @@ const flag = (name, dflt) => {
   const i = args.indexOf(name);
   return i >= 0 ? args[i + 1] : dflt;
 };
-const positional = args.filter((a, i) => !a.startsWith("--") && args[i - 1] !== "--seconds");
+const positional = args.filter((a, i) => !a.startsWith("--") && !["--seconds", "--prompt", "--take"].includes(args[i - 1]));
 const briefPath = positional[0];
 if (!briefPath || !existsSync(briefPath)) {
   console.error("usage: node scripts/write-segment.mjs <brief.md> [out.md] [--seconds 300]");
@@ -53,18 +55,32 @@ const writer = createWriter({
   onWarn: (m) => console.error(m),
   onInfo: (m) => console.error(m),
 });
-if (!writer.available) {
-  console.error("no ANTHROPIC_API_KEY or OPENAI_API_KEY in .env, so there is no writer. Nothing was written.");
-  process.exit(1);
-}
-
-console.log(`writing about ${seconds} seconds from ${briefPath} (${env.ANTHROPIC_API_KEY ? "Anthropic" : "OpenAI"})...`);
-const text = await writer.segment({
+const ask = {
   brief: read(briefPath),
   cast: cast.map((c) => String(cfg.personas?.[c.persona ?? c.voice] ?? "").trim()).filter(Boolean).join("\n\n"),
   speakers: cast.map((c) => c.name.toUpperCase()),
   seconds,
-});
+};
+
+// --prompt <file> writes the exact prompt the writer would be sent and calls nothing.
+// --take <file> files a reply to that prompt as the script. Together they are the
+// way to get a segment written on a machine that has no writer key.
+const promptOut = flag("--prompt", null);
+if (promptOut) {
+  const { system, user } = writer.segmentPrompt(ask);
+  writeFileSync(promptOut, "=== SYSTEM ===\n" + system + "\n\n=== USER ===\n" + user + "\n");
+  console.log("prompt written to " + promptOut + ". Nothing was sent.");
+  process.exit(0);
+}
+const take = flag("--take", null);
+
+if (!take && !writer.available) {
+  console.error("no ANTHROPIC_API_KEY or OPENAI_API_KEY in .env, so there is no writer. Nothing was written.");
+  process.exit(1);
+}
+
+if (!take) console.log(`writing about ${seconds} seconds from ${briefPath} (${env.ANTHROPIC_API_KEY ? "Anthropic" : "OpenAI"})...`);
+const text = take ? read(take) : await writer.segment(ask);
 if (!text) {
   console.error("the writer returned nothing. Nothing was written.");
   process.exit(1);

@@ -152,7 +152,7 @@ Absolute rules:
      * the rest. Nothing here is checked by the guard, because a brief is free
      * text; the script lands in a file and a person reads it before it is rendered.
      */
-    async segment({ brief, cast = "", speakers = [], seconds = 300, timeoutMs = 180000 }) {
+    segmentPrompt({ brief, cast = "", speakers = [], seconds = 300 }) {
       const system = [segmentRules, bible, cast].filter(Boolean).join("\n\n");
       const user =
         `Brief:\n${brief}\n\n` +
@@ -165,6 +165,10 @@ Absolute rules:
         `Three markers are allowed, each alone on its own line: [STING] to open, and to close, ` +
         `[BELLS] followed by one to three short lines from ${speakers[3] ?? "the last speaker"} and then [SCREAM]. ` +
         `No other text, no stage directions, no headings. End with the host signing off before any bells.`;
+      return { system, user };
+    },
+    async segment({ timeoutMs = 180000, ...rest }) {
+      const { system, user } = this.segmentPrompt(rest);
       return ask({ system, user, maxTokens: 8000, effort: "high", timeoutMs });
     },
     /** The finale: the whole booth on the whole draft, one line per speech, labelled by speaker. */
