@@ -21,6 +21,8 @@
    - Dansky: River Ranch's second best skier and eleventh most competent server. His first year in
      the playoffs, and he rode CMC all the way there. The substation hungers for his defeat (McCaffrey
      is a 49er, and this is Eldrin's theory). Scored 101 last week. Team looks average.
+   - Say it outright: River Ranch's eleventh best server.
+   - Dansky has already requested Sunday off, to watch what is likely his last game.
    - Bobby: the brother of River Ranch's seventh best server. A hodgepodge of washed-up Lions and
      Cardinals. Second highest score this week, and he had the highest draft pick.
 2. ALVAREZ AGAINST TURBO.

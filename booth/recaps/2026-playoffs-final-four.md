@@ -14,7 +14,11 @@ WARREN: Was it good?
 
 ELDRIN: [deadpan] I'll let you know.
 
-ALLISON: [chuckles] Ten servers ahead of him, and now he's in his first playoffs, so nobody's eating. Christian McCaffrey did all the carrying.
+ALLISON: [chuckles] That's River Ranch's eleventh best server. And he's already requested Sunday off, to watch what's likely his last game of the season.
+
+ELDRIN: [deadpan] How will we tell?
+
+ALLISON: [amused] It is his first playoffs, to be fair. Christian McCaffrey did all the carrying.
 
 WARREN: Oh good, so somebody can!
 
