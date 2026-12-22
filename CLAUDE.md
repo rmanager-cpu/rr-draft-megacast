@@ -227,6 +227,8 @@ npm run replay:fast    the real 8/29 draft in about twenty seconds
 npm run replay         the same, at real speed
 npm run synth          an invented twelve-team draft
 npm run soak           two hours unattended, both TVs, one pass-or-fail line
+npm run write -- <brief>   the booth's writer writes a segment from booth/briefs/
+npm run recap -- <script>  render a written segment in the show's voices
 npm run probe -- <id>  can we read that league's draft room? safe on the real one
 npm start              the real thing
 npm start -- --league <id>   point it at a practice draft

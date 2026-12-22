@@ -102,6 +102,21 @@ Absolute rules:
 - Write to be spoken aloud. No lists, no headings, no stage directions.
 `.trim();
 
+  const segmentRules = `
+You are writing a spoken segment for the booth of a private fantasy football
+league's broadcast. Everyone who will hear it knows everyone in it, and they
+are friends.
+
+Absolute rules:
+- Every score, record, seed, stat and name comes from the brief or the lore.
+  If it is not there, do not say it. Do the arithmetic yourself only on numbers
+  that are there.
+- Jokes about the managers are the point and may be as hard as the brief allows.
+  Facts about NFL players are not jokes: nothing about an injury, a trade, a
+  suspension or a legal matter unless the brief states it.
+- Write to be spoken aloud. Short sentences. Dry beats loud.
+`.trim();
+
   return {
     get available() {
       return !!client || !!openaiKey;
@@ -130,6 +145,27 @@ Absolute rules:
         `not list every pick; the board is on the wall. Note any position run the packet ` +
         `reports. Return only what is to be said.`;
       return ask({ system, user, maxTokens: 2000, effort: "medium", timeoutMs });
+    },
+    /**
+     * A standalone segment written from a brief on disk: npm run write. The brief
+     * is the packet - the owner's guidelines and the facts - and the writer does
+     * the rest. Nothing here is checked by the guard, because a brief is free
+     * text; the script lands in a file and a person reads it before it is rendered.
+     */
+    async segment({ brief, cast = "", speakers = [], seconds = 300, timeoutMs = 180000 }) {
+      const system = [segmentRules, bible, cast].filter(Boolean).join("\n\n");
+      const user =
+        `Brief:\n${brief}\n\n` +
+        `Write this segment for the booth: about ${seconds} seconds spoken, roughly ` +
+        `${Math.round(seconds * 2.3)} words. The brief's guidelines are the owner's instructions ` +
+        `for this segment and they override the bible's standing leans and its caution about any ` +
+        `manager. Format: one line per speech, each starting with the speaker's name in capitals ` +
+        `and a colon, using exactly these speakers: ${speakers.join(", ")}. The first speaker hosts ` +
+        `and steers; the next two do the damage. Spell numbers out as a person would say them. ` +
+        `Three markers are allowed, each alone on its own line: [STING] to open, and to close, ` +
+        `[BELLS] followed by one to three short lines from ${speakers[3] ?? "the last speaker"} and then [SCREAM]. ` +
+        `No other text, no stage directions, no headings. End with the host signing off before any bells.`;
+      return ask({ system, user, maxTokens: 8000, effort: "high", timeoutMs });
     },
     /** The finale: the whole booth on the whole draft, one line per speech, labelled by speaker. */
     async script({ packet, cast = "", timeoutMs = 120000 }) {
