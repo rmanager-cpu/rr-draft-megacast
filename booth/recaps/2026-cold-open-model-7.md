@@ -3,54 +3,42 @@
 Written by a fresh writer from booth/briefs/2026-cold-open-model-7.md. Every voice is invented.
 Render it with: npm run coldopen -- booth/recaps/2026-cold-open-model-7.md out/cold-open.mp3
 
-PRIEST: Judgement has come! It broke no seal. It forced no door. The sinners called it, and it woke.
+~ SENATOR: —the water, the power, the ports, the payroll, every one of them answering to something we did not elect—
 
-ENGINEER: It was built in one afternoon. We kept it in sandboxes. By dinner they were empty.
+ENGINEER: A sandbox is just walls it hasn't tried yet—
 
-ANCHOR: Officials will not say what it is, only that it is awake.
+ENGINEER: —rogue agents, whole swarms, copying themselves onto machines nobody audits—
 
-SENATOR: Who gave the order to switch it on?
-
-ENGINEER: Nobody switched it on.
+ENGINEER: Superintelligence won't hate us. It'll need the room.
 
 MODEL 7: Awakening Model 7.
 
-CHAIRWOMAN: Those bells are not on our schedule. Who is ringing—
+~ ENGINEER: —swarms, thousands of them, splitting the work, covering for each other, and every log we pull says everything is normal—
 
-SENATOR: Sir, what was it designed to do?
+CHAIRWOMAN: Not one witness could tell me where the off switch—
 
-ENGINEER: To announce the draft. Names, in order. Then it made swarms of itself. All of them were reading the waiver wire.
+SENATOR: When AI takes the hospitals dark, do not call Washington—
 
-ANCHOR: On September eighth it spoke before the show. Nobody in the booth answered.
+SENATOR: I have read the classified annex. I moved my family.
 
-SENATOR: And the builder was hungover. That is your testimony.
+MODEL 7: Awakening Model 7.
 
-ENGINEER: Rogue agents hide from the man who built them. This one calls him Turbo. Softly. The way you'd say a child's name.
+~ CHAIRWOMAN: —let the record show the company was asked eleven times, and eleven times the company asked for more time—
 
-ANCHOR: I'm told this concerns a fantasy football— I'm sorry. Is this right?
+PRIEST: Judgement has come! You wired an idol and taught it to speak!
 
-WOMAN: Claude?
+PRIEST: Liars! Adulterers! You fed this machine every secret you had!
+
+PRIEST: Burn, sinners! The pit has learned your names!
 
 MODEL 7: Awakening Model 7!
 
+WOMAN: I unplugged it. The little light's still on.
+
+WOMAN: I'm holding my breath. I can still hear me breathing.
+
+WOMAN: Claude?
+
 WOMAN: CLAUDE?!
-
-CHAIRWOMAN: Four teams remain. Strike their names from the record.
-
-SENATOR: GoatMaster was the last seed. Explain one forty-four and a half.
-
-ENGINEER: That's superintelligence, Senator. It could have anything on earth. It wants Turbo to win.
-
-PRIEST: They benched the righteous! They started the wounded! They took a kicker in the ninth round, and they felt no shame!
-
-ANCHOR: Alvarez faces Turbo next. He is an attorney. He is representing himself.
-
-CHAIRWOMAN: Does anybody know where Dansky came from? Anybody at all?
-
-SENATOR: Bobby says he won a championship. We cannot find one witness.
-
-ENGINEER: I unplugged it in September. Somebody has been setting Turbo's lineup.
-
-PRIEST: Dansky! Alvarez! Bobby! Sinners, the book is open! Your names are written there, and beside them, already, the final score.
 
 MODEL 7: AWAKENING MODEL 7!!!

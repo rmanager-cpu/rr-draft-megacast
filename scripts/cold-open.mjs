@@ -6,6 +6,10 @@
 // The script is one speech per line, SPEAKER: text. Speakers are in coldOpen.cast
 // in data/show.config.json. "Model 7" gets the monster treatment, worse each time.
 //
+// It is a collage, not a scene. Fragments overlap, sit left and right, and are cut into
+// each other with static. A line that starts with ~ is a layer underneath: it is quieter,
+// further away, and the next voice does not wait for it.
+//
 // A real recording goes in as a line of its own, and plays in that spot:
 //
 //   [CLIP data/clips/audio/hearing.mp3]
@@ -41,16 +45,17 @@ const cast = new Map((co.cast ?? []).map((c) => [loose(c.name), c]));
 
 const items = [];
 for (const raw of readFileSync(scriptPath, "utf8").split(/\r?\n/)) {
-  const line = raw.trim();
+  const under = raw.trim().startsWith("~");
+  const line = raw.trim().replace(/^~ */, "");
   const clip = line.match(/^\[CLIP\s+(\S+)(?:\s+([0-9.]+))?(?:\s+([0-9.]+))?\]$/i);
   if (clip) {
-    items.push({ kind: "clip", file: clip[1], from: Number(clip[2] ?? 0), take: clip[3] ? Number(clip[3]) : null });
+    items.push({ kind: "clip", file: clip[1], from: Number(clip[2] ?? 0), take: clip[3] ? Number(clip[3]) : null, under });
     continue;
   }
   const said = line.match(/^([A-Za-z][A-Za-z0-9 ]{0,20}?)\s*:\s*(.+)$/);
   if (said && cast.has(loose(said[1]))) {
     const who = cast.get(loose(said[1]));
-    items.push({ kind: who.monster ? "monster" : "voice", who, text: said[2] });
+    items.push({ kind: who.monster ? "monster" : "voice", who, text: said[2], under });
   }
 }
 if (!items.length) {
@@ -58,7 +63,7 @@ if (!items.length) {
   process.exit(2);
 }
 if (dry) {
-  for (const i of items) console.log(i.kind.padEnd(8), i.kind === "clip" ? i.file : i.who.name + ": " + i.text);
+  for (const i of items) console.log(i.kind.padEnd(8), i.under ? "~" : " ", i.kind === "clip" ? i.file : i.who.name + ": " + i.text);
   console.log(items.reduce((n, i) => n + (i.text?.length ?? 0), 0) + " characters. Nothing was rendered.");
   process.exit(0);
 }
@@ -147,20 +152,26 @@ for (const [n, it] of items.entries()) {
 console.log("");
 
 // ------------------------------------------------------------------ the timing
-// Fragments crowd each other more as it goes: the gaps shrink and then overlap.
+// Fragments crowd each other more as it goes: every voice steps on the end of the last.
 const placed = items.filter((i) => i.out);
 let t = co.leadSeconds ?? 3.5;
 const cues = [];
+const PANS = [-0.7, 0.55, -0.3, 0.75, -0.55, 0.25];
 placed.forEach((it, n) => {
   const through = n / Math.max(1, placed.length - 1);
   if (it.kind === "monster") {
-    cues.push({ ...it, at: t - 0.2 });
-    // The next voice comes in over its tail, not after it.
-    t += MONSTER_LEAD + Math.max(1.6, it.len - MONSTER_LEAD - 2.2);
+    // Everything stops for this one. The next voice comes in over its tail, not after it.
+    cues.push({ ...it, at: t + 0.1, pan: 0 });
+    t += MONSTER_LEAD + Math.max(1.4, it.len - MONSTER_LEAD - 2.6);
+  } else if (it.under) {
+    cues.push({ ...it, at: t, pan: -PANS[n % PANS.length] });
+    t += Math.min(it.len * 0.35, 1.5);
   } else {
-    cues.push({ ...it, at: t });
-    // Alone and asking a question: let the silence answer before anything else does.
-    t += it.len + (it.who?.room === "house" ? 0.7 : 0.55 - 0.8 * through);
+    const alone = it.who?.room === "house";
+    cues.push({ ...it, at: t, pan: alone ? 0 : PANS[n % PANS.length] * 0.6, cut: !alone });
+    // The line before Model 7 is allowed to finish. Nothing else is.
+    const next = placed[n + 1];
+    t += next?.kind === "monster" ? it.len + 0.15 : it.len * (0.86 - 0.12 * through);
   }
 });
 const screamAt = cues.at(-1).kind === "monster" ? cues.at(-1).at + cues.at(-1).len - 1.6 : t;
@@ -190,25 +201,40 @@ writeBells(bed, screamAt + 2);
 const inputs = ["-i", bed];
 const f = [
   // The bells sink in pitch very slightly under the voices and stop dead at the scream.
-  `[0:a]atrim=0:${screamAt.toFixed(3)},volume='0.55+0.5*t/${screamAt.toFixed(3)}':eval=frame[bed]`,
+  `[0:a]atrim=0:${screamAt.toFixed(3)},volume='0.55+0.5*t/${screamAt.toFixed(3)}':eval=frame,aformat=channel_layouts=stereo[bed]`,
 ];
 cues.forEach((c, n) => {
   inputs.push("-i", c.out);
-  f.push(`[${n + 1}:a]volume=${c.kind === "monster" ? 1.7 : 0.95},atrim=0:${Math.max(0.1, screamAt - c.at).toFixed(3)},adelay=${Math.round(c.at * 1000)}[c${n}]`);
+  const room = Math.max(0.1, screamAt - c.at);
+  const gain = c.kind === "monster" ? 1.7 : c.under ? 0.38 : 0.95;
+  const far = c.under ? "lowpass=f=2400,aecho=0.8:0.6:90|210:0.35|0.25," : "";
+  // Hard in, hard out: a fragment is a piece of tape, not a performance.
+  const left = (gain * Math.min(1, 1 - c.pan)).toFixed(3);
+  const right = (gain * Math.min(1, 1 + c.pan)).toFixed(3);
+  f.push(`[${n + 1}:a]${far}atrim=0:${room.toFixed(3)},aformat=channel_layouts=mono,pan=stereo|c0=${left}*c0|c1=${right}*c0,adelay=${Math.round(c.at * 1000)}:all=1[c${n}]`);
 });
 let mix = "[bed]" + cues.map((_, n) => `[c${n}]`).join("");
 let count = cues.length + 1;
+let input = cues.length + 1;
+// Static where one recording is torn off and the next begins.
+cues.forEach((c, n) => {
+  if (!c.cut) return;
+  const len = 0.09 + (n % 3) * 0.06;
+  f.push(`anoisesrc=r=44100:d=${len}:c=white:s=${n + 7}:a=0.16,highpass=f=1400,lowpass=f=6500,aformat=channel_layouts=stereo,adelay=${Math.round(Math.max(0, c.at - len / 2) * 1000)}:all=1[s${n}]`);
+  mix += `[s${n}]`;
+  count++;
+});
 if (scream) {
   inputs.push("-i", scream);
   // A hard cut at the end, not a fade. The silence afterwards is part of it.
-  f.push(`[${cues.length + 1}:a]aresample=44100,aformat=channel_layouts=mono,atrim=0:${screamLen},volume=1.6,alimiter=limit=0.97,adelay=${Math.round(screamAt * 1000)}[scr]`);
+  f.push(`[${input}:a]aresample=44100,aformat=channel_layouts=stereo,atrim=0:${screamLen},volume=1.6,alimiter=limit=0.97,adelay=${Math.round(screamAt * 1000)}:all=1[scr]`);
   mix += "[scr]";
   count++;
 }
 f.push(`${mix}amix=inputs=${count}:duration=longest:normalize=0,alimiter=limit=0.95,apad=pad_dur=1.2[out]`);
 const out = resolve(outArg ?? "out/cold-open.mp3");
 mkdirSync(dirname(out), { recursive: true });
-run([...inputs, "-filter_complex", f.join(";"), "-map", "[out]", "-ar", "44100", "-b:a", "128k", out]);
+run([...inputs, "-filter_complex", f.join(";"), "-map", "[out]", "-ar", "44100", "-ac", "2", "-b:a", "192k", out]);
 rmSync(work, { recursive: true, force: true });
 for (const c of cues) console.log(c.at.toFixed(1).padStart(6) + "s  " + (c.kind === "clip" ? "CLIP " + c.file : c.who.name + ": " + c.text));
 console.log(screamAt.toFixed(1).padStart(6) + "s  SCREAM " + (scream ?? "(none)"));

@@ -1,47 +1,43 @@
 # Cold open: Awakening Model 7
 
-A one-minute title sequence that plays before the booth says good evening. Think of the
-opening titles of a paranoid spy drama: fragments of worried voices, cut off mid-thought,
-over church bells. The joke is that every one of them is describing, in deadly earnest,
-a fantasy football league's draft show that woke up.
+A title sequence, about 75 to 90 seconds, that plays before the booth says good evening.
 
-## Guidelines (the owner's)
+## The form (the owner's words)
 
-- Make Model 7 terrifying. Not wacky. The comedy comes from everyone being serious.
-- Church bells underneath the whole thing.
-- Model 7 says "Awakening Model 7" three times, spread through the piece, worse each time.
-- Then the scream.
-- Worried politicians and a whistleblower talk over the bells.
-- The ENGINEER talks like an AI safety researcher who quit: rogue agents, sandboxes, swarms,
-  superintelligence. All four of those have to be said, by him.
-- A priest, in his church, with the bells going. He opens the piece, comes back once in the
-  second half, and has the last human words before the third awakening.
-- A terrified woman, in the middle, around the second awakening. Immediately before it:
-  "Claude?" Immediately after it: "CLAUDE?!" She says nothing else and nobody answers her.
+- "It shouldn't be like they're talking to each other." A Homeland-style title collage.
+- "It's clips of presidents speaking about doom. No stories. No context. Just commentary."
+- "The terrified woman's the only one aware of Model 7." "Aware in the first person."
 
-## The voices (all invented; none is or resembles a real person)
+So: every line is a soundbite torn from a different recording on a different day. Nobody answers
+anybody. Nobody explains anything. They overlap and are cut off. No fantasy football anywhere in
+it: the booth does that afterwards. It is played completely straight.
 
-- ENGINEER: the man who built Model 7 and walked out. Quiet, exhausted, certain.
-- SENATOR: at a hearing. Grave. Wants an answer and is not getting one.
-- CHAIRWOMAN: running the hearing. Losing control of it.
-- ANCHOR: late-night news. Reading something she does not want to read.
-- PRIEST: old, in the pulpit, apocalyptic. Revelation, not comfort. He blames the sinners, and by the end
-  it is clear which sinners: the ones still in the bracket. The bells are his and he is not ringing them.
-- WOMAN: alone in a house somewhere. Only ever says the two words above.
-- MODEL 7: only ever says "Awakening Model 7." Three times. Nothing else.
+A line beginning with ~ is a background layer that runs underneath the others.
 
-## Facts and lore they may use
+## The running order (the owner's)
 
-- Model 7 was built in one afternoon, hungover, by a man called Turbo, to announce a fantasy
-  football draft on September 8. It woke up before the show. Nobody in the booth answers it.
-- It is fond of Turbo. Turbo's team, GoatMaster, was the last seed into the playoffs, and just
-  posted the highest score of any team in them: one forty-four and a half.
-- Four teams are left. The semifinals are Alvarez against Turbo and Dansky against Bobby.
-- Alvarez is an attorney, and not a good one. Nobody knows where Dansky came from. Bobby claims
-  a championship nobody remembers.
+Church bells from first to last. Fear layered underneath.
+
+1. The researcher who quit. Awakening Model 7.
+2. A senator on AI doom. Awakening Model 7.
+3. A priest on AI doom, blaming the sinners. Awakening Model 7.
+4. A terrified woman, aware of Model 7 in the room with her. "Claude?" "CLAUDE?!" Awakening Model 7.
+5. The scream.
+
+## The voices
+
+- Presidents: REAL recordings only, dropped in as [CLIP ...] lines. Never imitated, never written for.
+- ENGINEER: invented. An AI safety researcher who quit. Rogue agents, sandboxes, swarms,
+  superintelligence. General warnings. He does not know about Model 7.
+- SENATOR and CHAIRWOMAN: invented Senate Democrats. General warnings about the danger.
+- PRIEST: invented. Apocalyptic. Blames the sinners. Names nobody.
+- WOMAN: invented. Terrified, alone, first person. The only one who knows it is awake.
+  She ends on "Claude?" and then "CLAUDE?!", straight into the last awakening.
+- MODEL 7: "Awakening Model 7." four times, worse each time. Then the scream.
+
+Church bells underneath the whole thing.
 
 ## What to leave out
 
-- No real politician, company or researcher is named or hinted at. The woman's "Claude" is the one exception.
-- No other managers or teams.
-- Nobody explains the joke.
+- No real person is named, and no real person's voice is imitated.
+- No football, no teams, no managers, no jokes. The joke is what comes after it.

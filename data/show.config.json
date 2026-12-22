@@ -242,9 +242,8 @@
       { "name": "Engineer", "voiceId": "N2lVS1w4EtoT3dr4eOWO", "room": "phone" },
       { "name": "Senator", "voiceId": "pqHfZKP75CvOlQylNhV4", "room": "hearing" },
       { "name": "Chairwoman", "voiceId": "XrExE9yKIg1WjnnlVkGX", "room": "hearing" },
-      { "name": "Anchor", "voiceId": "hpp4J3VqNfWAUOO0d1Us", "room": "tv" },
       { "name": "Priest", "voiceId": "JBFqnCBsd6RMkjVDRZzb", "room": "church", "model": "eleven_v3", "direction": ["[apocalyptic preacher, low, ominous, slow]", "[apocalyptic sermon, voice rising, accusing, thunderous]", "[shouting, apocalyptic, fire and brimstone, voice cracking]"] },
-      { "name": "Woman", "voiceId": "EXAVITQu4vr4xnSDxMaL", "room": "house", "model": "eleven_v3", "direction": ["[terrified, whispering, voice shaking]", "[terrified, screaming, panicked]"] },
+      { "name": "Woman", "voiceId": "EXAVITQu4vr4xnSDxMaL", "room": "house", "model": "eleven_v3", "direction": ["[terrified, whispering, voice shaking]", "[terrified, whispering, trying not to be heard]", "[terrified, whispering, voice breaking]", "[terrified, screaming, panicked]"] },
       { "name": "Model 7", "voice": "awakening", "monster": true }
     ]
   }

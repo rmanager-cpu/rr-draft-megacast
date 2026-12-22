@@ -6,7 +6,7 @@
 // top, and a reversed echo that arrives BEFORE the words do. That last one is the
 // frightening part: you hear it breathe in the line it is about to say.
 //
-// level 1 is the thing talking in the booth. level 3 is the thing coming up the stairs.
+// level 1 is the thing talking in the booth. level 4 is the thing coming up the stairs.
 
 import { spawnSync } from "node:child_process";
 import { rmSync } from "node:fs";
@@ -35,16 +35,16 @@ export async function audibleTake(renderOne, ffmpeg = "ffmpeg", tries = 4) {
 
 /** An ffmpeg filter graph from [in] to [out]. Lead is the seconds of reversed echo before the words. */
 export function monsterGraph(level = 1, input = "0:a", output = "out") {
-  const L = Math.max(1, Math.min(3, level));
-  const pitch = [0.88, 0.82, 0.76][L - 1]; // the body
-  const under = [0.3, 0.45, 0.6][L - 1]; // the octave below
-  const wrong = [0.18, 0.32, 0.45][L - 1]; // the one that disagrees
-  const breath = [0.12, 0.2, 0.3][L - 1]; // the whisper
-  const swell = [0.35, 0.6, 0.9][L - 1]; // the reversed echo
-  const drive = [1.3, 1.8, 2.6][L - 1];
+  const L = Math.max(1, Math.min(4, level));
+  const pitch = [0.88, 0.82, 0.77, 0.7][L - 1]; // the body
+  const under = [0.3, 0.45, 0.6, 0.8][L - 1]; // the octave below
+  const wrong = [0.18, 0.32, 0.45, 0.6][L - 1]; // the one that disagrees
+  const breath = [0.12, 0.2, 0.3, 0.4][L - 1]; // the whisper
+  const swell = [0.35, 0.6, 0.9, 1.2][L - 1]; // the reversed echo
+  const drive = [1.3, 1.8, 2.6, 3.4][L - 1];
   const lead = MONSTER_LEAD;
   const p = (r, tempo = 1) => `rubberband=pitch=${r}:tempo=${tempo}:formant=shifted`;
-  const slow = [0.95, 0.9, 0.84][L - 1];
+  const slow = [0.95, 0.9, 0.84, 0.76][L - 1];
   return [
     // Level the take first. ElevenLabs returns some takes of this voice nearly silent,
     // and without this one of the three awakenings simply was not there.
