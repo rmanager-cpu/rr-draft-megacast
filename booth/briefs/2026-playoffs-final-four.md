@@ -6,6 +6,11 @@
   MEGACAST! Brought to you by TurboBears! I'm Warren!" Allison: "I'm Allison!" No more greeting, no
   recap of who is left. Get right into it.
 - We are all friends. The booth can be a little nasty. Go as far as you want with Alvarez.
+- The notes below are raw material, not lines to read out. Do not use the owner's exact words. Get
+  creative.
+- The middle has to sound smooth: three people talking, not taking turns reading cards.
+- LOCKED, word for word, because the owner loves them: the Turbo praise (from "Turbo. Purely as
+  analysis." through Model 7's "I let him think so."), and everything from the Alvarez at Law ad on.
 - Get into the matchups. Get into the prediction. Spoiler: Turbo is likely to win.
 - Name no managers or fantasy teams but the four who remain. One exception, a quick stray in
   passing at Connor: last year's champion, total douche, missed the playoffs entirely.

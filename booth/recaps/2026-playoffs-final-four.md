@@ -2,67 +2,67 @@
 
 Written by the booth's writer from booth/briefs/2026-playoffs-final-four.md. Read it before rendering it.
 
-WARREN: The final four! And we start with Dansky against Bobby!
+[TALK]
 
-ALLISON: A matchup between two mid teams.
+WARREN: [delighted] Semifinals! Dansky against Bobby, and oh, I love Dansky. Have you seen him ski?
 
-WARREN: Somebody has to win it!
+ALLISON: [warmly] He's lovely on skis. Second best we've got. But hand him a tray and—
 
-ELDRIN: Do they?
+ELDRIN: [sighs] I ordered a soup from that man in October.
 
-WARREN: Dansky! River Ranch's second best skier!
+WARREN: Was it good?
 
-ALLISON: And eleventh most competent server.
+ELDRIN: [deadpan] I'll let you know.
 
-ELDRIN: I ordered soup in October. I remain hopeful.
+ALLISON: [chuckles] Ten servers ahead of him, and now he's in his first playoffs, so nobody's eating. Christian McCaffrey did all the carrying.
 
-ALLISON: It's his first year in the playoffs, and he rode CMC all the way here.
+WARREN: Oh good, so somebody can!
 
-WARREN: CMC skis too?
+ELDRIN: [low, grave] Careful. McCaffrey's a 49er, and the substation wants Dansky beaten. I've heard it humming.
 
-ELDRIN: [low, grave, total conviction] McCaffrey is a 49er. The substation knows this. The substation hungers for Dansky's defeat.
+ALLISON: [interrupting] They all hum, Eldrin.
 
-ALLISON: It's a substation, Eldrin.
+ELDRIN: Not by name.
 
-ELDRIN: That's what they put on the sign.
+ALLISON: Well, Dansky scored a hundred and one last week, and the team's just... fine.
 
-ALLISON: Dansky scored a hundred and one last week. The team looks average.
+WARREN: Fine's good! Is Bobby fine?
 
-ELDRIN: From the chairlift.
+ALLISON: Bobby's also fine. That's the whole matchup. [amused] And he's the brother of a server. Seventh best.
 
-WARREN: And Bobby! The highest draft pick in the whole league!
+ELDRIN: [wistfully] Seventh. I'd have had the soup by November.
 
-ALLISON: Which became a hodgepodge of washed-up Lions and Cardinals.
+ALLISON: So Bobby gets the top pick, anyone in football, and comes back with elderly Lions and Cardinals.
 
-ELDRIN: First choice of every footballer alive, and he went through Detroit's bins.
-
-WARREN: He's the brother of River Ranch's seventh best server!
-
-ELDRIN: So he isn't even the success of the family.
+ELDRIN: Handed the keys to the wine cellar, and he comes up with a mop.
 
 ALLISON: Second highest score this week, though.
 
-ELDRIN: Yes. I'd like that looked into.
+ELDRIN: [grudgingly] It's a very good mop.
 
-WARREN: Next up, Alvarez against Turbo!
+WARREN: And he's won it before!
 
-ALLISON: Brad Alvarez. Average attorney.
+ALLISON: He says he has. Nobody saw it.
 
-WARREN: Didn't he go to Yale?
+WARREN: [cheerfully] Well, I believe him! Now, Alvarez! The lawyer!
+
+ALLISON: [brisk] Brad Alvarez, yes. He's who you call when the first two are busy.
+
+WARREN: Hang on, didn't he go to Yale?
+
+[END TALK]
 
 ALLISON: [ice cold, after a long pause] No.
 
-ELDRIN: His team is a forty-year-old Derrick Henry and a slew of backup running backs. It's how he builds a case. One tired old argument, then whatever's left in the drawer.
+[TALK]
 
-WARREN: Happy fortieth, Derrick!
+ELDRIN: [clears throat] Well. His star witness is Derrick Henry, who I believe attended the Magna Carta. After him, backup running backs, all swearing they weren't there.
 
-ALLISON: And in his first playoff game, Alvarez unfortunately faces Turbo.
+ALLISON: [sighs] And in his first playoff game, poor thing.
 
-ELDRIN: The man needs a lawyer.
+WARREN: [worried] Oh no. Why, who's he got?
 
-WARREN: He is a lawyer!
-
-ELDRIN: No, Warren. A lawyer.
+[END TALK]
 
 ALLISON: [measured, like a central banker] Turbo. Purely as analysis. The only team in the playoffs with a first round pick outside the top half. He saw positional value at tight end early, and took Brock Bowers.
 
@@ -74,21 +74,27 @@ WARREN: And he created TurboBears! And Model 7!
 
 MODEL 7: I let him think so.
 
-ALLISON: Predictions. Dansky or Bobby?
+[TALK]
 
-WARREN: Dansky! He's got mountain experience!
+ALLISON: [briskly] Right, predictions, before it speaks again. Dansky or Bobby?
 
-ALLISON: Bobby. I feel nothing.
+WARREN: Dansky! It's all downhill from here!
 
-ELDRIN: Bobby. The substation and I have spoken.
+ALLISON: [chuckles] Yes, Warren, it is. Bobby.
 
-ALLISON: Bobby it is. Alvarez or Turbo?
+ELDRIN: Bobby. The substation's quite sure, and Dansky might finally have a minute for my soup.
 
-WARREN: Turbo!
+WARREN: [warmly] Aw, good for Bobby! This time, somebody take a picture!
 
-ALLISON: Turbo, in all likelihood.
+ALLISON: And the other one's Turbo, almost certainly.
 
-ELDRIN: Turbo. Alvarez can bill himself for the afternoon.
+WARREN: Couldn't Alvarez appeal?
+
+ELDRIN: [deadpan] He'd need a good lawyer.
+
+WARREN: [brightly] Oh! I know a lawyer!
+
+[END TALK]
 
 WARREN: [full-speed local commercial, barely breathing] Brought to you by Alvarez at Law! Alvarez takes cases involving unreturned casserole dishes, borrowed ladders, aggressive wind chimes, leaf blowers before eight, parking spots saved with a lawn chair, hot tub seniority, thermostat tampering, leftovers that were clearly labeled, wrongful removal from the group chat, and any goose that is technically your neighbor's! Prices are pretty fair for relatively competent legal services!
 

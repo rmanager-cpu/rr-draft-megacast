@@ -19,6 +19,8 @@
 //   [STING]      plays data/audio/cache/sting.mp3 if it exists, skipped if not
 //   [BELLS]      every line up to [SCREAM] is laid over a bed of church bells
 //   [SCREAM]     plays data/audio/cache/scream.mp3
+//   [TALK]       every line up to [END TALK] is performed in one go, as a conversation,
+//                so people react to each other instead of reading cards in turn
 //   [HARD CUT]   a note to the reader; renders as nothing
 //
 // A speech can start with a direction: "WARREN: [excited] Good evening!"
@@ -29,6 +31,7 @@
 import { existsSync, readFileSync, writeFileSync, readdirSync, mkdirSync, rmSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { tmpdir } from "node:os";
 import { loadEnv } from "./env.mjs";
 import { createVoice } from "../server/booth-voice.mjs";
@@ -39,6 +42,7 @@ const LEAD_SECONDS = 3.0; // bells alone before Model 7 speaks
 const M7_GAP_SECONDS = 2.6; // between Model 7's lines, filled with bells
 const TAIL_SECONDS = 2.0; // bells alone after the last line, before the scream
 const MAX_PAUSE_SECONDS = 0.5; // the longest silence a take may keep inside it
+const TALK_PAUSE_SECONDS = 0.22; // the same, inside a [TALK]
 const SPEECH_GAP_SECONDS = 0.25; // a breath between speakers; the takes carry some silence of their own
 
 const args = process.argv.slice(2);
@@ -95,7 +99,12 @@ for (const raw of readFileSync(scriptPath, "utf8").split(/\r?\n/)) {
   // wrapped in the file without becoming two speeches.
   if (started && current) current.text += " " + line;
 }
-const undirected = (t) => (t.startsWith("[") ? t.slice(t.indexOf("]") + 1).trim() : t);
+const undirected = (t) => {
+  // Every "[direction]", wherever it stands. No pattern, so no escapes to lose.
+  let s = t;
+  while (s.includes("[") && s.indexOf("]", s.indexOf("[")) > 0) s = s.slice(0, s.indexOf("[")) + s.slice(s.indexOf("]", s.indexOf("[")) + 1);
+  return s.split(" ").filter(Boolean).join(" ");
+};
 const spoken = items.filter((i) => i.type === "line" && i.text);
 if (!spoken.length) {
   console.error("no speeches found. Lines must start with one of: " + cast.map((c) => c.name).join(", "));
@@ -112,6 +121,13 @@ for (let i = 0; i < items.length; i++) {
   const it = items[i];
   if (it.type === "line") {
     plan.push({ kind: "speech", ...it, gapAfter: SPEECH_GAP_SECONDS });
+    continue;
+  }
+  if (it.name === "TALK") {
+    const lines = [];
+    for (i++; i < items.length && items[i].type === "line"; i++) if (items[i].text) lines.push(items[i]);
+    if (items[i]?.name !== "END TALK") i--; // closed by another marker, which still counts
+    plan.push({ kind: "talk", lines, gapAfter: 0.1 });
     continue;
   }
   if (it.name === "BELLS") {
@@ -140,6 +156,7 @@ if (dry) {
   console.log("");
   for (const p of plan) {
     if (p.kind === "speech") console.log(`${p.speaker} [${p.voice}]  ${p.text.slice(0, 70)}${p.text.length > 70 ? "..." : ""}`);
+    else if (p.kind === "talk") console.log(`TALK  ${p.lines.length} line(s) performed together`);
     else if (p.kind === "bells") console.log(`BELLS  ${p.lines.length} line(s) from ${p.lines[0]?.speaker ?? "nobody"} over the bed`);
     else console.log(`SOUND  ${p.label}`);
   }
@@ -191,10 +208,36 @@ async function renderOnce(line) {
   return join(voice.dir, r.url.split("/").pop());
 }
 
+/** One performance of a whole exchange. Null if it cannot be had, and the caller goes line by line. */
+async function renderTalk(lines) {
+  if (!env.ELEVENLABS_API_KEY) return null;
+  const inputs = lines.map((l) => ({ text: l.text, voice_id: voices[l.voice] }));
+  const file = join(voice.dir, "talk-" + createHash("sha1").update(JSON.stringify(inputs)).digest("hex").slice(0, 20) + ".mp3");
+  if (existsSync(file)) return file;
+  try {
+    const r = await fetch("https://api.elevenlabs.io/v1/text-to-dialogue?output_format=mp3_44100_128", {
+      method: "POST",
+      signal: AbortSignal.timeout(150000),
+      headers: { "xi-api-key": env.ELEVENLABS_API_KEY, "content-type": "application/json" },
+      body: JSON.stringify({ model_id: "eleven_v3", inputs }),
+    });
+    if (!r.ok) throw new Error("HTTP " + r.status + " " + (await r.text()).slice(0, 300));
+    writeFileSync(file, Buffer.from(await r.arrayBuffer()));
+    return file;
+  } catch (e) {
+    console.error("\ncould not perform the talk, reading it line by line: " + e.message);
+    return null;
+  }
+}
+
 process.stdout.write("rendering");
 for (const p of plan) {
   if (p.kind === "speech") {
     p.file = await render(p);
+    process.stdout.write(".");
+  } else if (p.kind === "talk") {
+    p.file = await renderTalk(p.lines);
+    if (!p.file) for (const l of p.lines) l.file = await render(l);
     process.stdout.write(".");
   } else if (p.kind === "bells") {
     for (const l of p.lines) {
@@ -268,6 +311,8 @@ for (const p of plan) {
 plan.forEach((p, n) => {
   if (!p.file || p.kind === "bells") return;
   let af = `silenceremove=stop_periods=-1:stop_duration=${MAX_PAUSE_SECONDS}:stop_threshold=-38dB`;
+  // The model leaves the same polite gap between every speaker. People do not.
+  if (p.kind === "talk") af = `silenceremove=stop_periods=-1:stop_duration=${TALK_PAUSE_SECONDS}:stop_threshold=-38dB`;
   if (p.kind === "speech" && p.text.startsWith("[") && p.text.split("]")[0].includes("pause")) return;
   if (p.label === "STING") return;
   if (p.label === "SCREAM") af = "silenceremove=start_periods=1:start_threshold=-40dB,areverse,silenceremove=start_periods=1:start_threshold=-22dB,areverse";
@@ -320,8 +365,9 @@ for (const p of plan) {
 // to its lines played one after another. Losing the bells must not lose Model 7.
 const clips = [];
 for (const p of plan) {
-  if (p.kind === "speechGroup") {
-    for (const l of p.lines) if (l.file) clips.push({ file: l.file, gapAfter: M7_GAP_SECONDS });
+  if (p.kind === "speechGroup" || (p.kind === "talk" && !p.file)) {
+    const gapAfter = p.kind === "talk" ? SPEECH_GAP_SECONDS : M7_GAP_SECONDS;
+    for (const l of p.lines) if (l.file) clips.push({ file: l.file, gapAfter });
   } else if (p.file && existsSync(p.file)) {
     clips.push({ file: p.file, gapAfter: p.gapAfter ?? 0 });
   }
