@@ -236,14 +236,14 @@
   },
   "coldOpen": {
     "_": "The title sequence: npm run coldopen -- <script>. Invented voices over the bells. room is hearing, tv, phone, tape or clean. monster gets the Model 7 treatment, worse each time it speaks.",
-    "leadSeconds": 3.5,
+    "leadSeconds": 1.6,
     "screamPrompt": "a single terrified human scream, sudden, full force, raw and close, horror film",
     "cast": [
       { "name": "Engineer", "voiceId": "N2lVS1w4EtoT3dr4eOWO", "room": "phone" },
       { "name": "Senator", "voiceId": "pqHfZKP75CvOlQylNhV4", "room": "hearing" },
       { "name": "Chairwoman", "voiceId": "XrExE9yKIg1WjnnlVkGX", "room": "hearing" },
-      { "name": "Priest", "voiceId": "JBFqnCBsd6RMkjVDRZzb", "room": "church", "model": "eleven_v3", "direction": ["[apocalyptic preacher, low, ominous, slow]", "[apocalyptic sermon, voice rising, accusing, thunderous]", "[shouting, apocalyptic, fire and brimstone, voice cracking]"] },
-      { "name": "Woman", "voiceId": "EXAVITQu4vr4xnSDxMaL", "room": "house", "model": "eleven_v3", "direction": ["[terrified, whispering, voice shaking]", "[terrified, whispering, trying not to be heard]", "[terrified, whispering, voice breaking]", "[terrified, screaming, panicked]"] },
+      { "name": "Priest", "voiceId": "JBFqnCBsd6RMkjVDRZzb", "room": "church", "model": "eleven_v3", "direction": ["[furious apocalyptic preacher, shouting to a mob]", "[roaring, fire and brimstone, enraged]", "[screaming a sentence of punishment, voice tearing]"], "bed": "huge enraged medieval mob roaring and chanting inside a burning stone cathedral, roaring fire, torches, chains, wood splintering, distant screams, no music", "bedVolume": 0.6 },
+      { "name": "Woman", "voiceId": "EXAVITQu4vr4xnSDxMaL", "room": "house", "model": "eleven_v3", "direction": ["[frantic, terrified]", "[more frantic, panicking, crying out]", "[hysterical, screaming in terror]"] },
       { "name": "Model 7", "voice": "awakening", "monster": true }
     ]
   }

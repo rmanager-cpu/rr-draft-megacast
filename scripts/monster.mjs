@@ -44,11 +44,11 @@ export function monsterGraph(level = 1, input = "0:a", output = "out") {
   const drive = [1.3, 1.8, 2.6, 3.4][L - 1];
   const lead = MONSTER_LEAD;
   const p = (r, tempo = 1) => `rubberband=pitch=${r}:tempo=${tempo}:formant=shifted`;
-  const slow = [0.95, 0.9, 0.84, 0.76][L - 1];
+  const slow = [1.18, 1.15, 1.12, 1.08][L - 1];
   return [
     // Level the take first. ElevenLabs returns some takes of this voice nearly silent,
     // and without this one of the three awakenings simply was not there.
-    `[${input}]silenceremove=start_periods=1:start_threshold=-60dB,loudnorm=I=-18:TP=-2:LRA=7,aresample=${SR},aformat=sample_fmts=fltp:channel_layouts=mono,${p(1, slow)},apad=pad_dur=2.5,asplit=6[a][b][c][d][e][g]`,
+    `[${input}]silenceremove=start_periods=1:start_threshold=-60dB,loudnorm=I=-18:TP=-2:LRA=7,aresample=${SR},aformat=sample_fmts=fltp:channel_layouts=mono,${p(1, slow)},apad=pad_dur=1.8,asplit=6[a][b][c][d][e][g]`,
     // One layer stays clear enough to understand. A threat you cannot make out is just noise.
     `[g]${p(pitch * 1.02)},highpass=f=500,lowpass=f=6500,acompressor=threshold=0.08:ratio=5:makeup=2,volume=0.9[clear]`,
     `[a]${p(pitch)},volume=${drive},asoftclip=type=tanh,volume=0.8[body]`,
@@ -64,4 +64,4 @@ export function monsterGraph(level = 1, input = "0:a", output = "out") {
 }
 
 /** Seconds between the start of the processed clip and the first word. */
-export const MONSTER_LEAD = 0.9;
+export const MONSTER_LEAD = 0.7;

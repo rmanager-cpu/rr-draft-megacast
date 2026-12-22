@@ -10,6 +10,9 @@
 // each other with static. A line that starts with ~ is a layer underneath: it is quieter,
 // further away, and the next voice does not wait for it.
 //
+// A line that starts with + is the opposite: full volume, straight over the top of whoever
+// speaks next.
+//
 // A real recording goes in as a line of its own, and plays in that spot:
 //
 //   [CLIP data/clips/audio/hearing.mp3]
@@ -46,16 +49,17 @@ const cast = new Map((co.cast ?? []).map((c) => [loose(c.name), c]));
 const items = [];
 for (const raw of readFileSync(scriptPath, "utf8").split(/\r?\n/)) {
   const under = raw.trim().startsWith("~");
-  const line = raw.trim().replace(/^~ */, "");
+  const over = raw.trim().startsWith("+");
+  const line = raw.trim().replace(/^[~+] */, "");
   const clip = line.match(/^\[CLIP\s+(\S+)(?:\s+([0-9.]+))?(?:\s+([0-9.]+))?\]$/i);
   if (clip) {
-    items.push({ kind: "clip", file: clip[1], from: Number(clip[2] ?? 0), take: clip[3] ? Number(clip[3]) : null, under });
+    items.push({ kind: "clip", file: clip[1], from: Number(clip[2] ?? 0), take: clip[3] ? Number(clip[3]) : null, under, over });
     continue;
   }
   const said = line.match(/^([A-Za-z][A-Za-z0-9 ]{0,20}?)\s*:\s*(.+)$/);
   if (said && cast.has(loose(said[1]))) {
     const who = cast.get(loose(said[1]));
-    items.push({ kind: who.monster ? "monster" : "voice", who, text: said[2], under });
+    items.push({ kind: who.monster ? "monster" : "voice", who, text: said[2], under, over });
   }
 }
 if (!items.length) {
@@ -63,7 +67,7 @@ if (!items.length) {
   process.exit(2);
 }
 if (dry) {
-  for (const i of items) console.log(i.kind.padEnd(8), i.under ? "~" : " ", i.kind === "clip" ? i.file : i.who.name + ": " + i.text);
+  for (const i of items) console.log(i.kind.padEnd(8), i.under ? "~" : i.over ? "+" : " ", i.kind === "clip" ? i.file : i.who.name + ": " + i.text);
   console.log(items.reduce((n, i) => n + (i.text?.length ?? 0), 0) + " characters. Nothing was rendered.");
   process.exit(0);
 }
@@ -162,7 +166,10 @@ placed.forEach((it, n) => {
   if (it.kind === "monster") {
     // Everything stops for this one. The next voice comes in over its tail, not after it.
     cues.push({ ...it, at: t + 0.1, pan: 0 });
-    t += MONSTER_LEAD + Math.max(1.4, it.len - MONSTER_LEAD - 2.6);
+    t += MONSTER_LEAD + Math.max(1.3, it.len - MONSTER_LEAD - 1.9);
+  } else if (it.over) {
+    // Half a second into the next speaker, dead centre, and nobody waits for her.
+    cues.push({ ...it, at: t + 0.5, pan: 0, loud: true });
   } else if (it.under) {
     cues.push({ ...it, at: t, pan: -PANS[n % PANS.length] });
     t += Math.min(it.len * 0.35, 1.5);
@@ -174,7 +181,9 @@ placed.forEach((it, n) => {
     t += next?.kind === "monster" ? it.len + 0.15 : it.len * (0.86 - 0.12 * through);
   }
 });
-const screamAt = cues.at(-1).kind === "monster" ? cues.at(-1).at + cues.at(-1).len - 1.6 : t;
+// The scream lands on the end of the last voice, whoever it is.
+const last = cues.at(-1);
+const screamAt = last.at + last.len - (last.kind === "monster" ? 1.6 : 0.12);
 
 // ------------------------------------------------------------------ the scream
 let scream = join("data", "audio", "cache", "scream.mp3");
@@ -206,7 +215,7 @@ const f = [
 cues.forEach((c, n) => {
   inputs.push("-i", c.out);
   const room = Math.max(0.1, screamAt - c.at);
-  const gain = c.kind === "monster" ? 1.7 : c.under ? 0.38 : 0.95;
+  const gain = c.kind === "monster" ? 1.7 : c.under ? 0.38 : c.loud ? 1.25 : 0.95;
   const far = c.under ? "lowpass=f=2400,aecho=0.8:0.6:90|210:0.35|0.25," : "";
   // Hard in, hard out: a fragment is a piece of tape, not a performance.
   const left = (gain * Math.min(1, 1 - c.pan)).toFixed(3);
@@ -224,6 +233,31 @@ cues.forEach((c, n) => {
   mix += `[s${n}]`;
   count++;
 });
+// A cast member can bring a crowd: a sound that burns underneath for as long as they speak.
+for (const who of cast.values()) {
+  const theirs = cues.filter((c) => c.who === who);
+  if (!who.bed || !theirs.length) continue;
+  const file = join("data", "audio", "cache", "coldopen-bed-" + loose(who.name).toLowerCase() + ".mp3");
+  if (!existsSync(file)) {
+    const r = await fetch("https://api.elevenlabs.io/v1/sound-generation", {
+      method: "POST",
+      headers: { "xi-api-key": env.ELEVENLABS_API_KEY, "content-type": "application/json" },
+      body: JSON.stringify({ text: who.bed, duration_seconds: 20, prompt_influence: 0.5 }),
+    });
+    if (!r.ok) {
+      console.error("bed: HTTP " + r.status + " " + (await r.text()).slice(0, 200));
+      continue;
+    }
+    writeFileSync(file, Buffer.from(await r.arrayBuffer()));
+  }
+  const from = Math.max(0, theirs[0].at - 0.8);
+  // It carries on under Model 7 and does not stop until the scream does it for them.
+  const lasts = screamAt - from;
+  inputs.push("-stream_loop", "-1", "-i", file);
+  f.push(`[${input++}:a]aresample=44100,aformat=channel_layouts=stereo,atrim=0:${lasts.toFixed(3)},loudnorm=I=-20:TP=-2,aresample=44100,volume='${who.bedVolume ?? 0.6}*(0.6+0.7*t/${lasts.toFixed(3)})':eval=frame,afade=t=in:d=1.2,adelay=${Math.round(from * 1000)}:all=1[bed${input}]`);
+  mix += `[bed${input}]`;
+  count++;
+}
 if (scream) {
   inputs.push("-i", scream);
   // A hard cut at the end, not a fade. The silence afterwards is part of it.

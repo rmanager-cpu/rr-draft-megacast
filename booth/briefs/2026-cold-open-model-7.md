@@ -18,11 +18,12 @@ A line beginning with ~ is a background layer that runs underneath the others.
 
 Church bells from first to last. Fear layered underneath.
 
-1. The researcher who quit. Awakening Model 7.
-2. A senator on AI doom. Awakening Model 7.
-3. A priest on AI doom, blaming the sinners. Awakening Model 7.
-4. A terrified woman, aware of Model 7 in the room with her. "Claude?" "CLAUDE?!" Awakening Model 7.
-5. The scream.
+1. Awakening Model 7, before anybody speaks.
+2. The senators on AI doom. Awakening Model 7.
+3. The researcher who quit. Awakening Model 7.
+4. A priest, fire and brimstone, punishment, a mob and flames behind him. The woman cries out over
+   the top of him, more frantic each time. Awakening Model 7.
+5. The woman, hysterical. The scream.
 
 ## The voices
 
@@ -31,8 +32,8 @@ Church bells from first to last. Fear layered underneath.
   superintelligence. General warnings. He does not know about Model 7.
 - SENATOR and CHAIRWOMAN: invented Senate Democrats. General warnings about the danger.
 - PRIEST: invented. Apocalyptic. Blames the sinners. Names nobody.
-- WOMAN: invented. Terrified, alone, first person. The only one who knows it is awake.
-  She ends on "Claude?" and then "CLAUDE?!", straight into the last awakening.
+- WOMAN: invented. The only one who knows it is awake. "Claude" is the only word she ever says,
+  each time more frantic than the last.
 - MODEL 7: "Awakening Model 7." four times, worse each time. Then the scream.
 
 Church bells underneath the whole thing.
