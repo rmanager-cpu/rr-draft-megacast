@@ -48,17 +48,35 @@ ELDRIN: Nobody knows where Dansky came from. After the semifinal, nobody is goin
 
 WARREN: The two seed. Rojek's Daddy. Brad Alvarez. Nine and five, also on the bye, one twenty eight point one six.
 
-ELDRIN: Alvarez is an attorney. An adequate one. He was reinstated to this league only this year, because historically he does not set his lineups.
+ELDRIN: Alvarez is an attorney. I have reviewed his body of work and the word I have settled on is licensed.
 
-ALLISON: And this week he set one. Wonderful. Growth. He put Woody Marks in the flex for four point six and Sam LaPorta at tight end for six point three. Some men should be left alone with the autopick.
+ALLISON: He is the lawyer you get when the lawyer you wanted is busy. He is the reason the phrase is "a lawyer will be appointed for you" and not "a good one."
 
-ELDRIN: One twenty eight point one six loses to GoatMaster's number by sixteen. And by the bracket, that is exactly who he gets.
+ELDRIN: For the record. This man was thrown out of this league for not setting his lineups. He was reinstated only this year. He is on fantasy football probation, and he is the two seed. That is not a credit to Alvarez. That is an indictment of the other ten of you.
 
-WARREN: So the six seed draws the two seed.
+ALLISON: And this week, with a bye, with nothing on the line, he set a lineup. Wonderful. Growth. He put Woody Marks in the flex for four point six. Seven yards, Warren. Seven. He put Sam LaPorta at tight end for six point three. Five catches, thirteen yards.
 
-ALLISON: The six seed draws a serviceable lawyer whose whole week was a rookie quarterback going off. Fernando Mendoza, twenty nine point nine six. Take that away and counsel is resting on Derrick Henry's forty yards.
+ELDRIN: Thirteen yards on five catches is two point six yards a reception. Alvarez bills more than that to read an email.
 
-ELDRIN: He picked up the bill on draft night. It was the last thing he won.
+WARREN: His team is called Rojek's Daddy.
+
+ALLISON: It is. And Rojek drafted from bed in September and missed these playoffs entirely. So Alvarez has named himself the father of a team that is not here. He has custody of nothing.
+
+ELDRIN: The lore file also describes him as, quote, ironically the whitest guy in the room. I have nothing to add. I only wanted it read into the record by somebody competent.
+
+WARREN: The number, Eldrin.
+
+ELDRIN: One twenty eight point one six. It loses to GoatMaster's number by sixteen. And by the bracket, that is exactly who he gets.
+
+ALLISON: So the six seed draws a mediocre attorney whose entire week was one rookie quarterback. Fernando Mendoza, twenty nine point nine six. Take that away and counsel is resting on Derrick Henry's forty yards and a prayer for a continuance.
+
+ELDRIN: There is no continuance. The semifinal is on the calendar. He cannot file for an extension. He cannot settle. For the first time in his career, Alvarez has to actually show up and win one.
+
+ALLISON: He picked up the bill on draft night. It was the last thing he won, and it is still the best argument he has ever made.
+
+WARREN: Alvarez, the booth wishes you the best.
+
+ELDRIN: The booth does not.
 
 WARREN: And the four seed. Bobby. Eight and six.
 
@@ -76,7 +94,7 @@ WARREN: And he would need two more wins to have one.
 
 ALLISON: He would need two more wins to have the first one, Warren.
 
-WARREN: So there it is. A one seed nobody can identify, who cannot score on a week off. A two seed held together by one rookie and a law degree. A four seed with half of Arizona in the lineup. And the six seed, who just put up the biggest number in the building with twenty one points on his bench and Lamar Jackson on injured reserve.
+WARREN: So there it is. A one seed nobody can identify, who cannot score on a week off. A two seed on probation, held together by one rookie and a law degree nobody has asked to see. A four seed with half of Arizona in the lineup. And the six seed, who just put up the biggest number in the building with twenty one points on his bench and Lamar Jackson on injured reserve.
 
 ELDRIN: In plain terms. Three of these teams are in the semifinals. One of them is on the way to the final.
 
