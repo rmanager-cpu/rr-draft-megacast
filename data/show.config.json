@@ -234,6 +234,7 @@
       }
     ]
   },
+  "pronounce": { "Bhayshul": "Bay-shul" },
   "coldOpen": {
     "_": "The title sequence: npm run coldopen -- <script>. Invented voices over the bells. room is hearing, tv, phone, tape or clean. monster gets the Model 7 treatment, worse each time it speaks.",
     "leadSeconds": 1.0,

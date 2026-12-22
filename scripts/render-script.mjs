@@ -178,6 +178,10 @@ const voice = createVoice({
   onWarn: (w) => console.error("voice:", w),
 });
 const directedVoice = createVoice({ apiKey: env.ELEVENLABS_API_KEY, voices, modelId: "eleven_v3", onWarn: (w) => console.error("voice:", w) });
+// Loosest setting there is, for somebody losing it. Everywhere else it would wander.
+const wildVoice = createVoice({ apiKey: env.ELEVENLABS_API_KEY, voices, modelId: "eleven_v3", settings: { stability: 0, similarity_boost: 0.75 }, onWarn: (w) => console.error("voice:", w) });
+/** How hard an outburst is pushed, higher is louder, or null for ordinary talk. The voices act a shout but hand it back at talking level. */
+const outburst = (t) => (t.includes("[shouting]") ? -4 : t.includes("[voice rising]") ? -7 : null);
 if (!voice.available) {
   console.error("no voice is configured. Put ELEVENLABS_API_KEY (with voice ids in data/show.config.json) or OPENAI_API_KEY in .env");
   process.exit(1);
@@ -200,7 +204,7 @@ async function render(line) {
 
 async function renderOnce(line) {
   // "WARREN: [excited] Good evening!" is a direction, and only eleven_v3 takes one.
-  const by = line.text.startsWith("[") && env.ELEVENLABS_API_KEY ? directedVoice : voice;
+  const by = !line.text.startsWith("[") || !env.ELEVENLABS_API_KEY ? voice : outburst(line.text) !== null ? wildVoice : directedVoice;
   const r = await by.render(by === voice ? undirected(line.text) : line.text, { voice: line.voice, timeoutMs: 30000 });
   if (!r) {
     console.error(`\ncould not render a line for ${line.speaker}, skipping it`);
@@ -212,7 +216,9 @@ async function renderOnce(line) {
 /** One performance of a whole exchange. Null if it cannot be had, and the caller goes line by line. */
 async function renderTalk(lines) {
   if (!env.ELEVENLABS_API_KEY) return null;
-  const inputs = lines.map((l) => ({ text: l.text, voice_id: voices[l.voice] }));
+  // Names the voices get wrong are spelled the way they sound. The script keeps the real spelling.
+  const sound = (t) => Object.entries(cfg.pronounce ?? {}).reduce((x, [name, said]) => x.replaceAll(name, said), t);
+  const inputs = lines.map((l) => ({ text: sound(l.text), voice_id: voices[l.voice] }));
   const file = join(voice.dir, "talk-" + createHash("sha1").update(JSON.stringify(inputs)).digest("hex").slice(0, 20) + ".mp3");
   if (existsSync(file)) return file;
   try {
@@ -317,6 +323,7 @@ plan.forEach((p, n) => {
   // The model leaves the same polite gap between every speaker. People do not.
   if (p.kind === "talk") af = `silenceremove=stop_periods=-1:stop_duration=${TALK_PAUSE_SECONDS}:stop_threshold=-38dB,atempo=${TALK_TEMPO}`;
   if (p.kind === "speech" && p.text.startsWith("[") && p.text.split("]")[0].includes("pause")) return;
+  if (p.kind === "speech" && outburst(p.text) !== null) af += `,loudnorm=I=-16:TP=-1.5,aresample=44100,acompressor=threshold=0.06:ratio=5:attack=2:release=90:makeup=3,volume=${outburst(p.text) + 16}dB,asoftclip=type=tanh,alimiter=limit=0.95`;
   if (p.label === "STING") return;
   if (p.label === "SCREAM") af = "silenceremove=start_periods=1:start_threshold=-40dB,areverse,silenceremove=start_periods=1:start_threshold=-22dB,areverse";
   const f = join(work, `tidy${n}.wav`);

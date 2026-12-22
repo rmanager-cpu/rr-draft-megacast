@@ -22,6 +22,7 @@ export function createVoice({
   voices = {},
   dir = "data/audio/cache",
   modelId = "eleven_turbo_v2_5",
+  settings = { stability: 0.45, similarity_boost: 0.75, style: 0.3 },
   // The OpenAI voices, used when ElevenLabs is not set up. Names, not ids:
   // onyx, ash, echo, alloy, fable, nova, sage, shimmer, coral, ballad, verse.
   openaiKey = process.env.OPENAI_API_KEY,
@@ -51,7 +52,7 @@ export function createVoice({
         body: JSON.stringify({
           text,
           model_id: modelId,
-          voice_settings: { stability: 0.45, similarity_boost: 0.75, style: 0.3 },
+          voice_settings: settings,
         }),
       });
       if (!r.ok) {

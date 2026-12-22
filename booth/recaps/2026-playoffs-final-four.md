@@ -126,6 +126,20 @@ ALLISON: [startled] That's... exactly right, Warren.
 
 ELDRIN: [uneasy] Somebody write down the time.
 
+ALLISON: [offhand] Oh, and Turbo had Bhayshul Tuten and Sean Tucker on his bench last week. Fourteen and twenty-one.
+
+[END TALK]
+
+WARREN: [gasps] On the BENCH? [voice rising] Thirty-five points, just SITTING there? In little jackets?
+
+ALLISON: [calmly] Breathe, Warren.
+
+WARREN: [shouting] I CAN'T! That depth is UNBEATABLE! [out of breath] He has ALL the best players! He ran out of places to PUT them! [voice cracking] That's not a bench, Allison, that's a fucking YACHT!
+
+[TALK]
+
+ELDRIN: [deadpan] Somebody write down that time, too.
+
 ALLISON: [briskly] Predictions. Dansky or Bobby?
 
 WARREN: Dansky! It's all downhill from here!

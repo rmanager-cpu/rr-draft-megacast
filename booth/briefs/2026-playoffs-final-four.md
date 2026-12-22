@@ -118,5 +118,7 @@ Alvarez against Turbo:
 - Both quarterbacks nearly doubled their projections: Young 33.5 on 17.6, Mendoza 30.0 on 14.8. Expect both
   to come back to earth.
 - Turbo scored 144.5 with only 12 combined from Charbonnet and McConkey, who were projected for 32.7.
+- Turbo's bench: Sean Tucker scored 21.3 and Bhayshul Tuten 13.9, and neither one started. Allison mentions
+  them, and Warren completely loses it: that depth is unbeatable, he has all the best players.
 - Derrick Henry had 40 yards and needed the touchdown. He gets the Browns at home.
 - Nabers (Turbo) and LaPorta (Alvarez) are both in the Monday night game.
