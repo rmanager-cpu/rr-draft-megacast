@@ -31,6 +31,7 @@ import { tmpdir } from "node:os";
 import { loadEnv } from "./env.mjs";
 import { createVoice } from "../server/booth-voice.mjs";
 import { writeBells } from "./bells.mjs";
+import { audibleTake, monsterGraph } from "./monster.mjs";
 
 const LEAD_SECONDS = 3.0; // bells alone before Model 7 speaks
 const M7_GAP_SECONDS = 2.6; // between Model 7's lines, filled with bells
@@ -121,7 +122,9 @@ for (let i = 0; i < items.length; i++) {
     continue;
   }
   if (it.name === "SCREAM" || it.name === "STING") {
-    const file = join(soundDir, it.name.toLowerCase() + ".mp3");
+    let file = join(soundDir, it.name.toLowerCase() + ".mp3");
+    // The cold open makes a scream when the show's own is not on this machine.
+    if (it.name === "SCREAM" && !existsSync(file)) file = join(soundDir, "scream-made.mp3");
     if (existsSync(file)) plan.push({ kind: "sound", file, label: it.name, gapAfter: it.name === "STING" ? 0.4 : 0.25 });
     else console.error(`${it.name}: ${file} is not on disk, skipping it`);
     continue;
@@ -157,6 +160,10 @@ if (!voice.available) {
   process.exit(1);
 }
 
+/** Model 7's lines: checked for silent takes, and treated in monster.mjs. */
+const monsters = new Set((cfg.coldOpen?.cast ?? []).filter((c) => c.monster).map((c) => c.voice));
+const isMonster = (line) => monsters.has(line.voice);
+
 const now = new Date();
 const two = (n) => String(n).padStart(2, "0");
 const stamp = `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}-${two(now.getHours())}${two(now.getMinutes())}`;
@@ -164,6 +171,11 @@ const out = resolve(positional[1] ?? `data/audio/recap-${stamp}.mp3`);
 mkdirSync(dirname(out), { recursive: true });
 
 async function render(line) {
+  if (!isMonster(line)) return renderOnce(line);
+  return audibleTake(() => renderOnce(line), findFfmpeg() ?? "ffmpeg");
+}
+
+async function renderOnce(line) {
   const r = await voice.render(line.text, { voice: line.voice, timeoutMs: 30000 });
   if (!r) {
     console.error(`\ncould not render a line for ${line.speaker}, skipping it`);
@@ -228,6 +240,20 @@ function concatTo(target, clips) {
   return run([...inputs, "-filter_complex", filters.join(";") + ";" + chain, "-map", "[out]", target]);
 }
 
+// Model 7 does not sound like a person. In the booth it is barely wrong; over the
+// bells it gets worse with every line. See monster.mjs.
+function awaken(line, level, n) {
+  if (!line.file || !isMonster(line)) return;
+  const f = join(work, `monster${n}.wav`);
+  if (run(["-i", line.file, "-filter_complex", monsterGraph(level), "-map", "[out]", "-ar", "44100", f]).status === 0) line.file = f;
+  else console.error("could not treat a Model 7 line; it plays as it is");
+}
+let treated = 0;
+for (const p of plan) {
+  if (p.kind === "speech") awaken(p, 1, treated++);
+  else if (p.kind === "bells") p.lines.forEach((l, n) => awaken(l, n + 1, treated++));
+}
+
 function durationOf(file) {
   const probe = ffmpeg.replace(/ffmpeg(\.exe)?$/i, (m) => m.replace("ffmpeg", "ffprobe"));
   const r = spawnSync(probe, ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", file], { encoding: "utf8" });
@@ -255,8 +281,8 @@ for (const p of plan) {
     run([
       "-i", bed, "-i", seq,
       "-filter_complex",
-      `[1:a]aresample=44100,aformat=channel_layouts=mono,adelay=${delay}|${delay}[v];` +
-        `[0:a][v]amix=inputs=2:duration=longest:dropout_transition=0${norm ? ":normalize=0" : ""}${norm ? "" : ",volume=2"}[out]`,
+      `[1:a]aresample=44100,aformat=channel_layouts=mono,adelay=${delay}|${delay},volume=1.7[v];` +
+        `[0:a]volume=0.7[b];[b][v]amix=inputs=2:duration=longest:dropout_transition=0${norm ? ":normalize=0" : ""}${norm ? "" : ",volume=2"},alimiter=limit=0.95[out]`,
       "-map", "[out]", mixed,
     ]);
   // normalize=0 keeps both at full level, but it needs a recent ffmpeg; older

@@ -23,8 +23,7 @@ Results:
 - 2 seed Rojek's Daddy (Alvarez, 9-5) was on bye. His lineup scored 128.16.
 
 Still alive: Team Dansky, Rojek's Daddy, No shirt no gibbs problem, GoatMaster.
-Semifinals, read off the bracket layout and not off a posted schedule: Dansky against Bobby,
-Alvarez against Turbo.
+Semifinals, confirmed by the owner: Dansky against Bobby, Alvarez against Turbo.
 
 GoatMaster starters (points, then projection):
 - QB Bryce Young 33.5 (17.63). 340 yards, 4 touchdowns.

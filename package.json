@@ -25,7 +25,8 @@
     "probe": "node scripts/probe.mjs",
     "finale": "node scripts/finale.mjs",
     "recap": "node scripts/render-script.mjs",
-    "write": "node scripts/write-segment.mjs"
+    "write": "node scripts/write-segment.mjs",
+    "coldopen": "node scripts/cold-open.mjs"
   },
   "devDependencies": {
     "playwright-core": "^1.55.0"
