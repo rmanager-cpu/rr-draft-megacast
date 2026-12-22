@@ -4,7 +4,8 @@
 
 - Four teams are left. Turbo's is one of them. Nuke the other three: Dansky, Alvarez, Bobby.
 - We are all friends. The booth can be a little nasty.
-- Go as far as you want with Alvarez. The bible's "careful" does not apply here.
+- Go as far as you want with Alvarez.
+- Mention no teams and no managers but the four who remain. The teams that lost this round are not named, not even Dave.
 - Turbo's team is now called GoatMaster. It is the same team as Trust The Process.
 
 ## Extra lore for this segment
@@ -16,8 +17,8 @@
 Round one of the playoffs. Six teams made it; seeds one and two had a bye.
 
 Results:
-- 6 seed GoatMaster (Turbo, 8-6) beat 3 seed josh allen and a dream (Bailey Bourgeois, 9-5), 144.5 to 130.84.
-- 4 seed No shirt, no gibbs, problem (Bobby, 8-6) beat 5 seed Honey Skattebooboo (Dave Hoff, 8-6), 144.34 to 137.78.
+- 6 seed GoatMaster (Turbo, 8-6) beat the 3 seed, 144.5 to 130.84.
+- 4 seed No shirt, no gibbs, problem (Bobby, 8-6) beat the 5 seed, 144.34 to 137.78.
 - 1 seed Team Dansky (Dansky, 11-3, lost his last two) was on bye. His lineup scored 101.3.
 - 2 seed Rojek's Daddy (Alvarez, 9-5) was on bye. His lineup scored 128.16.
 
@@ -57,8 +58,3 @@ No shirt, no gibbs, problem starters:
 - TE Trey McBride (Cardinals) 13.1. FLEX K. Mumpfield 16.9.
 - D/ST Broncos 5.0. K S. Shrader 2.0, no field goal attempts.
 - The Lions won 27-24. The Cardinals lost 35-14 to the Jets.
-
-Honey Skattebooboo (Dave, eliminated): QB Jared Goff (Lions) 6.58, 167 yards. D.J. Moore 29.3,
-Chuba Hubbard 26.0, Ashton Jeanty 22.5.
-
-Rojek's own team did not make the playoffs.
