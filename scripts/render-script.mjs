@@ -42,7 +42,7 @@ const LEAD_SECONDS = 3.0; // bells alone before Model 7 speaks
 const M7_GAP_SECONDS = 2.6; // between Model 7's lines, filled with bells
 const TAIL_SECONDS = 2.0; // bells alone after the last line, before the scream
 const MAX_PAUSE_SECONDS = 0.5; // the longest silence a take may keep inside it
-const TALK_TEMPO = 1.06; // and a little quicker than the model likes to go
+const TALK_TEMPO = 1; // raise a touch, to 1.06 say, if a show runs long
 const TALK_PAUSE_SECONDS = 0.22; // the same, inside a [TALK]
 const SPEECH_GAP_SECONDS = 0.25; // a breath between speakers; the takes carry some silence of their own
 
