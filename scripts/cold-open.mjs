@@ -221,7 +221,7 @@ const screamLen = scream ? Math.min(co.screamSeconds ?? 2.3, lengthOf(scream)) :
 let next = screamAt + screamLen;
 for (const it of items.filter((i) => i.out && i.after)) {
   cues.push({ ...it, at: next, pan: 0, loud: true, after: true });
-  next += it.len + 0.3;
+  next += it.len + 0.12;
 }
 
 // --------------------------------------------------------------------- the mix

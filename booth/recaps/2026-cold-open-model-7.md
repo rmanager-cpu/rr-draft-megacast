@@ -44,3 +44,7 @@ WOMAN: CLAUDE!!!
 [SCREAM]
 
 WARREN: Hey gang! WELCOME BACK to the MEGACAST! Brought to you by TurboBears!
+
+WARREN: I'm Warren!
+
+ALLISON: I'm Allison!

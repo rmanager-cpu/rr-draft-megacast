@@ -25,6 +25,7 @@ Church bells from first to last. Fear layered underneath.
    the top of him, more frantic each time. Awakening Model 7.
 5. The woman, hysterical. The scream.
 6. Warren, with no pause at all, at full enthusiasm: the Megacast, "brought to you by TurboBears!"
+   Then, real quick: "I'm Warren!" "I'm Allison!" Nothing more than the names.
 
 ## The voices
 

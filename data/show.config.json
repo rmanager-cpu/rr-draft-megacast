@@ -246,6 +246,7 @@
       { "name": "Priest", "voiceId": "JBFqnCBsd6RMkjVDRZzb", "room": "church", "model": "eleven_v3", "direction": ["[furious apocalyptic preacher, shouting to a mob]", "[roaring, fire and brimstone, enraged]", "[screaming a sentence of punishment, voice tearing]"], "bed": "huge enraged medieval mob roaring and chanting inside a burning stone cathedral, roaring fire, torches, chains, wood splintering, distant screams, no music", "bedVolume": 0.6 },
       { "name": "Woman", "voiceId": "EXAVITQu4vr4xnSDxMaL", "room": "house", "model": "eleven_v3", "direction": ["[frantic, terrified]", "[more frantic, panicking, crying out]", "[hysterical, screaming in terror]"] },
       { "name": "Warren", "voice": "host", "room": "clean", "model": "eleven_v3", "direction": ["[super cheerful, high energy morning radio host, completely oblivious]"] },
+      { "name": "Allison", "voice": "play", "room": "clean", "model": "eleven_v3", "direction": ["[super cheerful, quick, morning radio co-host]"] },
       { "name": "Model 7", "voice": "awakening", "monster": true }
     ]
   }

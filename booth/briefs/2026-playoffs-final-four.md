@@ -6,6 +6,11 @@
 - We are all friends. The booth can be a little nasty.
 - Go as far as you want with Alvarez.
 - Mention no teams and no managers but the four who remain. The teams that lost this round are not named, not even Dave.
+- It runs straight off the cold open, whose last line is Warren: "Hey gang! WELCOME BACK to the
+  MEGACAST! Brought to you by TurboBears!" We know who the hosts are. No introductions, no
+  greeting, no recap of who is left: get right into it.
+- One exception to naming only the four: Connor catches a quick stray. Last year's champion, total
+  douche, missed the playoffs entirely. One line, in passing.
 - Turbo's team is now called GoatMaster. It is the same team as Trust The Process.
 
 ## Extra lore for this segment
