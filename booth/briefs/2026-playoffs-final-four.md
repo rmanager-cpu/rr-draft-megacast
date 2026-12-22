@@ -2,24 +2,41 @@
 
 ## Guidelines (the owner's; edit these, not the script)
 
-- Four teams are left. Turbo's is one of them. Nuke the other three: Dansky, Alvarez, Bobby.
-- We are all friends. The booth can be a little nasty.
-- Go as far as you want with Alvarez.
-- Mention no teams and no managers but the four who remain. The teams that lost this round are not named, not even Dave.
-- It runs straight off the cold open, whose last line is Warren: "Hey gang! WELCOME BACK to the
-  MEGACAST! Brought to you by TurboBears!" We know who the hosts are. No introductions, no
-  greeting, no recap of who is left: get right into it.
-- One exception to naming only the four: Connor catches a quick stray. Last year's champion, total
-  douche, missed the playoffs entirely. One line, in passing.
-- Turbo's team is now called GoatMaster. It is the same team as Trust The Process.
+- It runs straight off the cold open, whose last lines are Warren: "Hey gang! WELCOME BACK to the
+  MEGACAST! Brought to you by TurboBears! I'm Warren!" Allison: "I'm Allison!" No more greeting, no
+  recap of who is left. Get right into it.
+- We are all friends. The booth can be a little nasty. Go as far as you want with Alvarez.
+- Get into the matchups. Get into the prediction. Spoiler: Turbo is likely to win.
+- Name no managers or fantasy teams but the four who remain. One exception, a quick stray in
+  passing at Connor: last year's champion, total douche, missed the playoffs entirely.
 
-## Extra lore for this segment
+## The running order (the owner's notes, near enough word for word)
 
-(Nothing yet. Anything added here is fair game for the writer.)
+1. DANSKY AGAINST BOBBY. A matchup between two mid teams.
+   - Dansky: River Ranch's second best skier and eleventh most competent server. His first year in
+     the playoffs, and he rode CMC all the way there. The substation hungers for his defeat (McCaffrey
+     is a 49er, and this is Eldrin's theory). Scored 101 last week. Team looks average.
+   - Bobby: the brother of River Ranch's seventh best server. A hodgepodge of washed-up Lions and
+     Cardinals. Second highest score this week, and he had the highest draft pick.
+2. ALVAREZ AGAINST TURBO.
+   - Allison introduces Brad Alvarez as an average attorney. Warren asks: didn't he go to Yale?
+     Allison, coldly: no.
+   - His team is built around a forty-year-old Derrick Henry (an exaggeration, and a joke) and a slew
+     of backup running backs. Unfortunately he faces Turbo in his first playoff game.
+   - High praise for Turbo. He drafted ninth of twelve; four of the six playoff teams picked in the top
+     half. (Dansky picked tenth, so do not say Turbo was the only one.) He brilliantly saw positional
+     value at tight end early, and punted on quarterback and running back until the later rounds.
+     Creator of TurboBears, and of Model 7 itself.
+   - The prediction.
+3. THE AD. Brought to you by Alvarez at Law. Alvarez takes cases involving a long list of petty
+   legal specialties. Prices are pretty fair for relatively competent legal services.
+4. Warren: "See you guys at the Super Bowl!" The scream. And we're out of here.
 
 ## Facts (from the ESPN app, all games final)
 
 Round one of the playoffs. Six teams made it; seeds one and two had a bye.
+
+Draft slots: Bobby 1st, Alvarez 6th, Turbo 9th, Dansky 10th. Turbo took tight end Brock Bowers in round two.
 
 Results:
 - 6 seed GoatMaster (Turbo, 8-6) beat the 3 seed, 144.5 to 130.84.

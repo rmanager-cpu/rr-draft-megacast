@@ -2,92 +2,98 @@
 
 Written by the booth's writer from booth/briefs/2026-playoffs-final-four.md. Read it before rendering it.
 
-[STING]
+WARREN: The final four! And we start with Dansky against Bobby!
 
-WARREN: Round one of the playoffs is final. Six teams went in. Four are left. Team Dansky. Rojek's Daddy. No shirt, no gibbs, problem. And GoatMaster, which belongs to Turbo, the man running this show.
+ALLISON: A matchup between two mid teams.
 
-ALLISON: Turbo first, because he earned it. Six seed. Eight and six. Beat the three seed, one forty-four point five to one thirty point eight four. That is a win by thirteen point six six.
+WARREN: Somebody has to win it!
 
-ELDRIN: Bryce Young. Three hundred and forty yards, four touchdowns, thirty-three and a half points. Projected for under eighteen. I'd like to call it luck. The board won't let me.
+ELDRIN: Do they?
 
-ALLISON: Brock Bowers, nine catches, a hundred and ten yards. Malik Nabers, twenty-one point four out of the flex. Both well over their number.
+WARREN: Dansky! River Ranch's second best skier!
 
-ELDRIN: He also left Sean Tucker and twenty-one point three on the bench, started Zach Charbonnet for seven point seven, and still won by thirteen. That's just showing off.
+ALLISON: And eleventh most competent server.
 
-MODEL 7: Turbo advances. As designed.
+ELDRIN: I ordered soup in October. I remain hopeful.
 
-WARREN: Now the other three. Bobby.
+ALLISON: It's his first year in the playoffs, and he rode CMC all the way here.
 
-ALLISON: Four seed. Eight and six, same record as Turbo. Won one forty-four point three four to one thirty-seven point seven eight. Six point five six.
+WARREN: CMC skis too?
 
-ELDRIN: And sixteen hundredths of a point behind Turbo. On his best day.
+ELDRIN: [low, grave, total conviction] McCaffrey is a 49er. The substation knows this. The substation hungers for Dansky's defeat.
 
-ALLISON: Four of his starters play for Detroit or Arizona. Gibbs, Jameson Williams, Allgeier, McBride. Nobody is surprised.
+ALLISON: It's a substation, Eldrin.
 
-ELDRIN: Gibbs gave him thirty-two point two. The team is called No shirt, no gibbs, problem. It's the only honest thing Bobby has ever written down.
+ELDRIN: That's what they put on the sign.
 
-WARREN: The Cardinals lost thirty-five to fourteen. To the Jets. The Jets are Turbo's defense. Ten points.
+ALLISON: Dansky scored a hundred and one last week. The team looks average.
 
-ELDRIN: So Turbo has already beaten Bobby's favourite team this week. By twenty-one.
+ELDRIN: From the chairlift.
 
-ALLISON: His kicker scored two. No field goal attempts.
+WARREN: And Bobby! The highest draft pick in the whole league!
 
-ELDRIN: Bobby says he won a championship here once. Nobody remembers it. Nobody's going to have to remember this one either.
+ALLISON: Which became a hodgepodge of washed-up Lions and Cardinals.
 
-WARREN: Dansky. The one seed. Eleven and three. On a bye.
+ELDRIN: First choice of every footballer alive, and he went through Detroit's bins.
 
-ALLISON: Lost his last two. And his lineup this week scored a hundred and one point three. Lowest of the four still standing, by almost twenty-seven points.
+WARREN: He's the brother of River Ranch's seventh best server!
 
-ELDRIN: Trevor Lawrence was listed out. Dansky left him in. Zero points at quarterback. In the playoffs.
+ELDRIN: So he isn't even the success of the family.
 
-WARREN: We have never had any notes on this man. Nobody knows where he came from. It now appears he doesn't know where his lineup is either.
+ALLISON: Second highest score this week, though.
 
-ALLISON: CeeDee Lamb, two catches, twenty-one yards. Dalton Kincaid, one catch, six yards. One point six.
+ELDRIN: Yes. I'd like that looked into.
 
-ELDRIN: McCaffrey and Corum gave him fifty-three point six between them. The other seven starters managed forty-seven point seven. That's not a one seed. That's two running backs and a rumour.
+WARREN: Next up, Alvarez against Turbo!
 
-ALLISON: A hundred and one loses to all four teams that actually played this round. Including the two that went home.
+ALLISON: Brad Alvarez. Average attorney.
 
-ELDRIN: And Bobby just beat that number by forty-three. Bobby.
+WARREN: Didn't he go to Yale?
 
-WARREN: Which brings us to Alvarez.
+ALLISON: [ice cold, after a long pause] No.
 
-ELDRIN: Finally.
+ELDRIN: His team is a forty-year-old Derrick Henry and a slew of backup running backs. It's how he builds a case. One tired old argument, then whatever's left in the drawer.
 
-ALLISON: Two seed. Nine and five. Also on a bye. One twenty-eight point one six.
+WARREN: Happy fortieth, Derrick!
 
-ELDRIN: Which also loses to all four teams that played. He advanced by not showing up. For an average attorney, that's the best outcome available.
+ALLISON: And in his first playoff game, Alvarez unfortunately faces Turbo.
 
-WARREN: Fernando Mendoza, twenty-nine point nine six. More than double his projection.
+ELDRIN: The man needs a lawyer.
 
-ELDRIN: The first thing attached to Alvarez ever to overperform.
+WARREN: He is a lawyer!
 
-ALLISON: Sam LaPorta. Five catches. Thirteen yards.
+ELDRIN: No, Warren. A lawyer.
 
-ELDRIN: That's a mediocre lawyer's tight end. Lots of activity, nothing gained, and somebody still gets billed for it.
+ALLISON: [measured, like a central banker] Turbo. Purely as analysis. Most of this playoff field drafted in the top half. He picked ninth, saw positional value at tight end early, and took Brock Bowers.
 
-ALLISON: Woody Marks in the flex. Seven yards.
+ELDRIN: [quiet, reluctant awe] Then he punted on quarterback and running back until the later rounds. I've stood in cathedrals with less planning.
 
-ELDRIN: Seven yards. I've heard an okay lawyer's closing argument go further than that. Not his. An okay lawyer's.
+ALLISON: Scholars will divide fantasy football into before that draft and after it. That's the conservative view.
 
-WARREN: Ironically the whitest guy in the room. And that is the blandest one twenty-eight I have ever read out.
+WARREN: And he created TurboBears! And Model 7!
 
-ALLISON: Derrick Henry, forty yards. He needed the touchdown to get to thirteen point four.
+MODEL 7: I let him think so.
 
-ELDRIN: Even his running back settled.
+ALLISON: Predictions. Dansky or Bobby?
 
-ALLISON: The semifinals, as the bracket reads. Dansky against Bobby. Alvarez against Turbo.
+WARREN: Dansky! He's got mountain experience!
 
-ELDRIN: Turbo scored one forty-four and a half. Alvarez scored one twenty-eight. That's sixteen points the wrong way before anyone's objected.
+ALLISON: Bobby. I feel nothing.
 
-WARREN: Alvarez picked up the bill at the draft. He is about to pick up another one. That's the final four. Three of them are in the way. I'm Warren. Back to the room.
+ELDRIN: Bobby. The substation and I have spoken.
 
-[BELLS]
+ALLISON: Bobby it is. Alvarez or Turbo?
 
-MODEL 7: Dansky. Alvarez. Bobby.
+WARREN: Turbo!
 
-MODEL 7: I have seen the lineups.
+ALLISON: Turbo, in all likelihood.
 
-MODEL 7: Turbo. Proceed.
+ELDRIN: Turbo. Alvarez can bill himself for the afternoon.
+
+WARREN: [full-speed local commercial, barely breathing] Brought to you by Alvarez at Law! Alvarez takes cases involving unreturned casserole dishes, borrowed ladders, aggressive wind chimes, leaf blowers before eight, parking spots saved with a lawn chair, hot tub seniority, thermostat tampering, leftovers that were clearly labeled, wrongful removal from the group chat, and any goose that is technically your neighbor's! Prices are pretty fair for relatively competent legal services!
+
+ALLISON: [flat, rapid fine print] Offer not valid for Connor. Last year's champion, total douche, missed the playoffs entirely.
+
+WARREN: See you guys at the Super Bowl!
 
 [SCREAM]

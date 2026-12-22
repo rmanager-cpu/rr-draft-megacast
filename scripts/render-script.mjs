@@ -38,7 +38,8 @@ import { audibleTake, monsterGraph } from "./monster.mjs";
 const LEAD_SECONDS = 3.0; // bells alone before Model 7 speaks
 const M7_GAP_SECONDS = 2.6; // between Model 7's lines, filled with bells
 const TAIL_SECONDS = 2.0; // bells alone after the last line, before the scream
-const SPEECH_GAP_SECONDS = 0.6; // a breath between speakers
+const MAX_PAUSE_SECONDS = 0.5; // the longest silence a take may keep inside it
+const SPEECH_GAP_SECONDS = 0.25; // a breath between speakers; the takes carry some silence of their own
 
 const args = process.argv.slice(2);
 const dry = args.includes("--dry");
@@ -260,6 +261,19 @@ for (const p of plan) {
   if (p.kind === "speech") awaken(p, 1, treated++);
   else if (p.kind === "bells") p.lines.forEach((l, n) => awaken(l, Math.min(2, n + 1), treated++));
 }
+
+// No accidental dead air. A take can stall for a second mid-line, and Model 7's echo
+// fades for two and a half. A line directed to pause ("[after a long pause]") keeps its
+// pause. The scream is cut off while it is still going, so nothing trails after it.
+plan.forEach((p, n) => {
+  if (!p.file || p.kind === "bells") return;
+  let af = `silenceremove=stop_periods=-1:stop_duration=${MAX_PAUSE_SECONDS}:stop_threshold=-38dB`;
+  if (p.kind === "speech" && p.text.startsWith("[") && p.text.split("]")[0].includes("pause")) return;
+  if (p.label === "STING") return;
+  if (p.label === "SCREAM") af = "silenceremove=start_periods=1:start_threshold=-40dB,areverse,silenceremove=start_periods=1:start_threshold=-22dB,areverse";
+  const f = join(work, `tidy${n}.wav`);
+  if (run(["-i", p.file, "-af", af, "-ar", "44100", f]).status === 0) p.file = f;
+});
 
 function durationOf(file) {
   const probe = ffmpeg.replace(/ffmpeg(\.exe)?$/i, (m) => m.replace("ffmpeg", "ffprobe"));
