@@ -27,7 +27,7 @@
      Cardinals. Second highest score this week, and he had the highest draft pick.
 2. ALVAREZ AGAINST TURBO.
    - Allison introduces Brad Alvarez as an average attorney. Warren asks: didn't he go to Yale?
-     Allison, coldly: no.
+     Allison, coldly: no. That is the only lawyer joke until the ad. Leave it alone in between.
    - His team is built around a forty-year-old Derrick Henry (an exaggeration, and a joke) and a slew
      of backup running backs. Unfortunately he faces Turbo in his first playoff game.
    - High praise for Turbo. The only team in the playoffs with a first round pick outside the top half.

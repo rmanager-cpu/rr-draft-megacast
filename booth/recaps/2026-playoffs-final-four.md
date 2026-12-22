@@ -48,9 +48,9 @@ WARREN: And he's won it before!
 
 ALLISON: He says he has. Nobody saw it.
 
-WARREN: [cheerfully] Well, I believe him! Now, Alvarez! The lawyer!
+WARREN: [cheerfully] Well, I believe him! Now, Alvarez!
 
-ALLISON: [brisk] Brad Alvarez, yes. He's who you call when the first two are busy.
+ALLISON: [brisk] Brad Alvarez. Average attorney.
 
 WARREN: Hang on, didn't he go to Yale?
 
@@ -60,7 +60,7 @@ ALLISON: [ice cold, after a long pause] No.
 
 [TALK]
 
-ELDRIN: [clears throat] Well. His star witness is Derrick Henry, who I believe attended the Magna Carta. After him, backup running backs, all swearing they weren't there.
+ELDRIN: [clears throat] Well, he's built the whole thing around Derrick Henry, whose rookie card is a cave painting. Behind him it's backup running backs, as far as the eye can see.
 
 ALLISON: [sighs] And in his first playoff game, poor thing.
 
@@ -92,11 +92,9 @@ WARREN: [warmly] Aw, good for Bobby! This time, somebody take a picture!
 
 ALLISON: And the other one's Turbo, almost certainly.
 
-WARREN: Couldn't Alvarez appeal?
+WARREN: [hopefully] Almost?
 
-ELDRIN: [deadpan] He'd need a good lawyer.
-
-WARREN: [brightly] Oh! I know a lawyer!
+ELDRIN: [deadpan] That's just manners, Warren. Derrick Henry is her elder.
 
 [END TALK]
 
